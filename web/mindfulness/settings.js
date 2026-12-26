@@ -44,7 +44,7 @@ export function createSettings(page) {
     settingRow("When you leave a project", choiceOf("When you leave a project", [{ id: "pause", label: "Pause for a line" }, { id: "through", label: "Go straight through" }], PAUSES.read(), PAUSES.keep)),
     settingRow("After ten minutes away", choiceOf("After ten minutes away", [{ id: "on", label: "Begin again" }, { id: "off", label: "Show the work as it is" }], AGAIN.read(), AGAIN.keep)),
     settingRow("Connection for new sessions", connections),
-    settingRow("Keys", $("ov-keys")),
+    settingRow("Keyboard shortcuts", $("ov-keys")),
     settingRow("This window", $("full-ov")));
   sheet.append(rows);
   const below = createBelow(sheet, () => menu.focus());

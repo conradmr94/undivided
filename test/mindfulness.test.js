@@ -657,7 +657,7 @@ test("the project just left is the session shown, even when you leave before its
 test("the typeface: three choices, Reading by default, kept, and applied at once without moving the cursor", async (t) => {
   const { FACES, DEFAULT_FACE, FACE_KEY } = await import(pathToFileURL(path.join(THEME, "typeface.js")).href);
   assert.deepEqual(FACES.map((f) => f.id), ["reading", "system", "dyslexia"]);
-  assert.deepEqual(FACES.map((f) => f.label), ["Lexend, with Literata", "This computer's own", "OpenDyslexic"]);
+  assert.deepEqual(FACES.map((f) => f.label), ["Default (Lexend and Literata)", "System", "OpenDyslexic"]);
   assert.equal(DEFAULT_FACE, "reading");
 
   // The stylesheet: one property for the face, a stack for each choice, the system's own as the fallback; code is monospace in all.
@@ -767,6 +767,7 @@ test("a calm request card: its key help waits behind a small Keys disclosure, st
 test("light, text size, width and density: kept, set before the first paint, and every choice has its rule in the stylesheet", async () => {
   const { SETTINGS, setChoice, savedChoice } = await import(pathToFileURL(path.join(THEME, "size.js")).href);
   assert.deepEqual(SETTINGS.map((s) => s.name), ["light", "size", "width", "density"]);
+  assert.deepEqual(SETTINGS[0].choices.map((c) => c.label), ["System", "Light", "Dark"], "the theme, in the words other apps have for it");
   const early = fs.readFileSync(path.join(THEME, "face-early.js"), "utf8");
   const css = themeCss();
   for (const s of SETTINGS) {
@@ -1454,7 +1455,7 @@ test("the settings: rows of what each thing is and what it is set to, the keys a
   await w.clock(2500);
   assert.deepEqual(w.$("ov-foot").children.map((n) => n.id || n.className || n.tagName.toLowerCase()), ["settings-title", "settings"]);
   assert.ok(w.$("ov-foot").querySelector(".settings").contains(w.$("ov-keys")) && w.$("ov-foot").querySelector(".settings").contains(w.$("full-ov")), "the keys and the full screen are rows as the rest are");
-  assert.deepEqual(w.$("ov-foot").querySelectorAll(".setname").map((n) => n.textContent), ["Light", "Typeface", "Text size", "Width", "Density", "When a session needs you", "When you leave a project", "After ten minutes away", "Connection for new sessions", "Keys", "This window"]);
+  assert.deepEqual(w.$("ov-foot").querySelectorAll(".setname").map((n) => n.textContent), ["Theme", "Font", "Text size", "Page width", "Spacing", "When a session needs you", "When you leave a project", "After ten minutes away", "Connection for new sessions", "Keyboard shortcuts", "This window"]);
   for (const sel of w.$("ov-foot").querySelectorAll("select")) assert.ok(sel.getAttribute("aria-label"), "each says what it sets");
   for (const f of ["settings.css", "size.css"]) if (cssFiles().includes(f)) assert.doesNotMatch(fs.readFileSync(path.join(THEME, f), "utf8"), /\.(setrow|settings|ov-keys)[^{]*\{[^}]*[^-]order:/);
   w.$("ov-menu").click();

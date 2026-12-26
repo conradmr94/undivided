@@ -6,6 +6,8 @@
 // Elements are made as the page's HTML would make them: every attribute is an attribute, and a line break stands between two
 // elements, as it does between two tags in a page, so inline controls are spaced as they would be there.
 
+import { EFFORT_HINT } from "./format.js";
+
 /** The element maker for `doc`: h(tag, attributes, ...kids), kids being elements or text. `true` is an attribute with no value. */
 function maker(doc) {
   return function h(tag, attrs = {}, ...kids) {
@@ -42,10 +44,12 @@ function bar(h) {
     h("div", { class: "line controls" },
       h("span", { id: "where", class: "where" }),
       h("span", { id: "pastmodel", class: "pastmodel", hidden: true }),
-      h("label", { class: "live-only" }, "Mode ", h("select", { id: "mode" })),
       h("label", { class: "live-only" }, "Model ", h("select", { id: "model" })),
       h("div", { id: "model-more", class: "live-only", hidden: true }),
-      h("label", { class: "live-only" }, "Effort ", h("select", { id: "effort" })),
+      h("label", { class: "live-only" }, "Effort ", h("select", { id: "effort", "aria-describedby": "effort-hint" })),
+      h("p", { id: "effort-hint", class: "hint live-only" }, EFFORT_HINT),
+      h("label", { class: "live-only" }, "Permission mode ", h("select", { id: "mode", "aria-describedby": "mode-hint" })),
+      h("p", { id: "mode-hint", class: "hint live-only" }),
       h("button", { id: "rename", type: "button", title: "Give this session a name" }, "Rename"),
       h("button", { id: "fork", type: "button", title: "Make a new session from this one; this one is kept" }, "Fork"),
       h("button", { id: "changes-open", type: "button", title: "What changed in this session's folder, read from git" }, "Changes"),

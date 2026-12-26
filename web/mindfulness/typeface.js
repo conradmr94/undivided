@@ -6,8 +6,8 @@
 import { choiceOf, settingRow } from "./size.js";
 
 export const FACES = Object.freeze([
-  { id: "reading", label: "Lexend, with Literata" },
-  { id: "system", label: "This computer's own" },
+  { id: "reading", label: "Default (Lexend and Literata)" },
+  { id: "system", label: "System" },
   { id: "dyslexia", label: "OpenDyslexic" },
 ]);
 export const DEFAULT_FACE = "reading";
@@ -41,7 +41,7 @@ export function setFace(document, storage, id) {
 /** The setting as a row. Every one on the page shows the same choice. */
 export function faceControl(document, storage, changed) {
   const current = document.documentElement.getAttribute("data-face") || savedFace(storage);
-  return settingRow("Typeface", choiceOf("Typeface", FACES, current, (id) => {
+  return settingRow("Font", choiceOf("Font", FACES, current, (id) => {
     setFace(document, storage, id);
     changed?.();
   }, "face-choice"));

@@ -38,6 +38,11 @@ The first version under this name. It was called cairn before. If you used it th
 - A command in your Claude Code settings that adds headers to requests (`customHeadersHelper`) is not run, because a header made for one gateway could go to another. A session on the Claude login or a cloud says so. A gateway that needs those headers refuses the session.
 - The changes panel no longer runs programs that a repository names through submodules or oddly named filters.
 
+### Settings
+
+- A session's settings have the names Claude Code gives them: **Model**, **Effort** (Low to Max) and **Permission mode** (Manual, Accept edits, Plan, Auto, Don't ask). What the chosen mode means is written under it.
+- The look is set with **Theme** (System, Light, Dark), **Font**, **Text size**, **Page width** and **Spacing**.
+
 ### Added
 
 - The list of models says which version each one is (Opus 5.6, not only Opus), and has the newest ones only. **More models** opens the older ones and a box for any other by its id, also in a session that runs.
