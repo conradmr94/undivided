@@ -23,6 +23,7 @@ import { modeLabel, modelName, effortLabel } from "../kit/format.js";
 import { displayName, setTextIfChanged } from "../kit/composer.js";
 import { folderInside, folderSteps, isWholePath } from "../kit/portfolio.js";
 import { createComposer } from "../kit/composer-ui.js";
+import { backAtTop } from "./common.js";
 
 const COMMANDS_DELAY_MS = 500; // how long a typed or browsed-to folder must be still before its commands are asked for
 
@@ -38,7 +39,7 @@ const COMMANDS_DELAY_MS = 500; // how long a typed or browsed-to folder must be 
  *   capabilitiesOf?: (name: string) => Promise<{ ok: boolean, capabilities?: object, error?: string }>, openConnections?: () => void }} actions
  */
 export function createFresh(document, actions) {
-  const back = el("button", { type: "button", text: "Back", title: "Back to projects (Esc)" });
+  const back = el("button", { type: "button", text: "Back", title: "Back (Esc)" });
   const title = el("h1", { id: "fresh-title", class: "say", tabIndex: -1 });
   const path = el("input", { id: "fresh-path", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false, placeholder: "/path/to/the/folder" });
   path.setAttribute("aria-label", "Folder");
@@ -101,7 +102,7 @@ export function createFresh(document, actions) {
   const above = el("div", { class: "above" }, title, pathRow, whereSay, browser, modelPart, runsSay, runsNeed);
   const near = () => void (browser.hidden && (above.scrollTop = above.scrollHeight));
   const node = el("section", { id: "fresh", class: "pane fresh", hidden: true },
-    above, form,
+    backAtTop("Back", "Back (Esc)", () => actions.close()), above, form,
     el("div", { class: "under" }, el("div", { class: "under-say" }, opts), el("div", { class: "under-do" }, attach, back)));
   node.setAttribute("aria-labelledby", "fresh-title");
 

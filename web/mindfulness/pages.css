@@ -2,6 +2,11 @@
 .panes { position: absolute; inset: 0; pointer-events: none; }
 .panes > * { pointer-events: auto; }
 
+/* the way back, at the top left (common.js, backAtTop): as high as the head of a project's screen, and what is scrolled goes out of sight under it */
+.top-back { position: absolute; z-index: 1; top: 0.9rem; left: var(--x); color: var(--page-ink); }
+.proj > .above { padding-top: max(var(--top), 4.4rem); -webkit-mask-image: linear-gradient(to bottom, transparent 3rem, black 4.4rem, black calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to bottom, transparent 3rem, black 4.4rem, black calc(100% - 2.5rem), transparent); }
+@media (max-height: 380px) { .proj > .above { padding-top: 3.4rem; -webkit-mask-image: none; mask-image: none; } }
+
 /* a project's sessions (project.js) */
 .proj-next { margin-top: 0.9rem; }
 .proj-next .mine { font-size: calc(1.1875rem * var(--text)); }

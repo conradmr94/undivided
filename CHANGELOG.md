@@ -17,6 +17,9 @@ The first version under this name. It was called cairn before. If you used it th
 - Leaving says where a project stands and keeps one line for next time. "Close the day" does it for every project you were in today.
 - Coming back to the window after a while says what you were here for and what has happened since.
 - Four short pieces to read, if you want one.
+- **New project** stands beside **New session** on the projects page. Before, it was offered only while there was no project yet.
+- The way back is at the top left of a project's page, of a new session and of a session, as well as under the line.
+- Esc on the new-session page goes back to the project it was opened from, as **Back** does.
 - `--demo` opens made-up projects with a fake agent.
 - Beta: one session at a time can be connected to claude.ai, to go on with it in a browser or in the Claude app. It is off until you press **Connect**, on a page that says what is stored there and what can be done from there. See [the guide](docs/guide.md#continue-on-claudeai-beta).
 
