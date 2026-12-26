@@ -39,6 +39,7 @@ The first version under this name. It was called cairn before. If you used it th
 
 ### Added
 
+- The list of models says which version each one is (Opus 5.6, not only Opus), and has the newest ones only. **More models** opens the older ones and a box for any other by its id, also in a session that runs.
 - Connections: sessions can run on an Anthropic API key, OpenRouter or another gateway, as well as the Claude login. `undivided connect` manages them in a terminal.
 - A first start says what to do when there is no login, no session, no git, or an old Node.
 - The changes panel works with git from version 2.20 on.
@@ -53,6 +54,7 @@ Undivided brings its own copy of Claude Code, and this one asks more often than 
 
 ### Repaired on the page
 
+- A session on an older model, such as Opus 4.6, was shown under the name of the newest of its family.
 - On the page of projects, the first project is whole in a low window in the largest words, where it was partly faded.
 - **Close the day** reads again where each project stands when you open it. Just after the page was opened it could say that nothing had been asked, or that nothing was worked on today.
 - **Stop** in the terminal panel says so when the command was not stopped.

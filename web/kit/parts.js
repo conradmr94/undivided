@@ -44,6 +44,7 @@ function bar(h) {
       h("span", { id: "pastmodel", class: "pastmodel", hidden: true }),
       h("label", { class: "live-only" }, "Mode ", h("select", { id: "mode" })),
       h("label", { class: "live-only" }, "Model ", h("select", { id: "model" })),
+      h("div", { id: "model-more", class: "live-only", hidden: true }),
       h("label", { class: "live-only" }, "Effort ", h("select", { id: "effort" })),
       h("button", { id: "rename", type: "button", title: "Give this session a name" }, "Rename"),
       h("button", { id: "fork", type: "button", title: "Make a new session from this one; this one is kept" }, "Fork"),

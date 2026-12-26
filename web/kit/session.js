@@ -9,6 +9,7 @@
 // Everything shown is built with createElement and textContent. Session text (a reply, a command, a file's
 // content) is never given to the browser as HTML. Long text is capped, with a button to show more, so a
 // huge result cannot freeze the page.
+import { createModelPicker } from "./models.js";
 import { modeLabel, effortLabel, count, toText, inputParts, firstLine, oneLine, selectOptions, modelName, resolveModelId } from "./format.js";
 import { turnActive, phaseWords } from "./phase.js";
 import { resumeCheck } from "./portfolio.js";
@@ -183,7 +184,7 @@ export function createSessionView(parts, actions, options = {}) {
   const nodes = {
     error: $("error"), errorText: $("error-text"),
     phase: $("phase"), now: $("now"), conn: $("conn"), where: $("where"),
-    mode: $("mode"), model: $("model"), effort: $("effort"), stop: $("stop"),
+    mode: $("mode"), model: $("model"), modelMore: $("model-more"), effort: $("effort"), stop: $("stop"),
     log: $("log"), empty: $("empty"), items: $("items"), jump: $("jump"),
     liveThinking: $("live-thinking"), liveText: $("live-text"),
     queue: $("queue"), queueList: $("queue-list"), request: $("request"), requestHint: $("request-hint"),
@@ -297,7 +298,7 @@ export function createSessionView(parts, actions, options = {}) {
     return "a box you are typing in";
   }
   nodes.mode.addEventListener("change", () => actions.setMode(nodes.mode.value));
-  nodes.model.addEventListener("change", () => actions.setModel(nodes.model.value));
+  const modelPicker = createModelPicker({ select: nodes.model, more: nodes.modelMore, choose: (id) => actions.setModel(id) });
   nodes.effort.addEventListener("change", () => actions.setEffort(nodes.effort.value));
   $("promptform").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -545,8 +546,7 @@ export function createSessionView(parts, actions, options = {}) {
 
     // The model by its name: a full id such as "claude-haiku-5-5" is the list's "haiku"; one the list does not know stays as it is.
     const modelId = resolveModelId(state.model, models) ?? state.model;
-    const modelOptions = selectOptions(models.map((m) => m.id), modelId, { label: (id) => modelName(id, models) ?? id, unknown: NOT_KNOWN });
-    fillSelect(nodes.model, modelOptions, modelId ?? "", !caps || !models.length || meta.connection !== "live");
+    modelPicker.fill({ models, value: modelId ?? "", unknown: NOT_KNOWN, disabled: !caps || !models.length || meta.connection !== "live" });
     nodes.pastmodel.hidden = !meta.reading || !state.model;
     nodes.pastmodel.textContent = state.model ? `Model: ${modelName(state.model, models)}` : "";
 
@@ -2142,7 +2142,8 @@ export function createSessionView(parts, actions, options = {}) {
     },
     /** Forget what the selects showed, so they show the state again (a command was refused). */
     resyncControls() {
-      for (const s of [nodes.mode, nodes.model, nodes.effort]) selectMemo.delete(s);
+      for (const s of [nodes.mode, nodes.effort]) selectMemo.delete(s);
+      modelPicker.forget();
       redraw();
     },
     /** A key in the message box: "send" when the caller should send, true when the composer took it, false when it is the browser's own. */

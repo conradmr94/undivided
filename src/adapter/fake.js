@@ -159,6 +159,8 @@ const MODELS = [
   { id: "haiku", label: "Haiku (fake)", efforts: EFFORTS },
   { id: "sonnet", label: "Sonnet (fake)", efforts: EFFORTS },
   { id: "opus", label: "Opus (fake)", efforts: EFFORTS },
+  { id: "claude-opus-4-6", label: "Opus 4.6 (fake)", efforts: ["low", "medium", "high", "max"], older: true },
+  { id: "claude-haiku-4-5", label: "Haiku 4.5 (fake)", efforts: [], older: true },
 ];
 const ABORT = Symbol("abort");
 export const MADE_UP_LINK = "https://claude.ai/code/session_madeup";
@@ -515,7 +517,7 @@ export function createAdapter({ delayMs = 25, writeRules: persistRules = false, 
       try {
         kind = connections?.resolve(connection).kind ?? "login";
       } catch { /* it cannot be used: a session on it is refused */ }
-      return { modes: [...MODES], models: MODELS.filter((m) => kind !== "gateway" || m.id !== "opus").map((m) => ({ ...m, efforts: [...m.efforts] })), commands: offeredCommands(FAKE_COMMANDS) };
+      return { modes: [...MODES], models: MODELS.filter((m) => kind !== "gateway" || (m.id !== "opus" && !m.older)).map((m) => ({ ...m, efforts: [...m.efforts] })), commands: offeredCommands(FAKE_COMMANDS) };
     },
 
     /** What `/` offers in a session started in `cwd`: the commands of capabilities() and one that names the folder (see the header). */

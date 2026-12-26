@@ -79,19 +79,22 @@ export function selectOptions(values, current, { label = String, unknown }) {
 }
 
 /**
- * The id in the capabilities list that a model id stands for: the id itself, or, for a full id such as
- * "claude-haiku-5-5", the list's alias for its family ("haiku"; with the same "[1m]" style suffix if the
- * list has one). Null when the list has neither.
+ * The id in the capabilities list that a model id stands for: the id itself, or, for a full id such as "claude-haiku-5-5", the entry that
+ * runs it (`resolves`), whatever date or "[1m]" is at its end. A list that does not say what its entries run is read by family ("haiku").
+ * An older version is never taken for the newest of its family. Null when the list has neither.
  */
 export function resolveModelId(raw, models) {
   if (typeof raw !== "string" || !raw || !Array.isArray(models)) return null;
-  const ids = new Set(models.map((m) => m?.id));
-  if (ids.has(raw)) return raw;
-  const m = /^claude-(opus|sonnet|haiku)(?![a-z])/i.exec(raw);
-  if (!m) return null;
-  const family = m[1].toLowerCase();
+  const has = (id) => models.find((m) => m?.id === id);
+  if (has(raw)) return raw;
+  const plain = (id) => id.replace(/\[[^\]]*\]$/, "").replace(/-\d{8}$/, "");
   const suffix = /\[[^\]]*\]$/.exec(raw)?.[0] ?? "";
-  for (const id of [`${family}${suffix}`, family]) if (ids.has(id)) return id;
+  const runs = models.filter((m) => m?.resolves && m.id !== "default" && plain(m.resolves) === plain(raw));
+  const same = runs.find((m) => suffix !== "" && m.id.endsWith(suffix)) ?? runs.find((m) => !m.id.endsWith("]")) ?? runs[0];
+  if (same) return same.id;
+  const family = /^claude-(opus|sonnet|haiku|fable)(?![a-z])/i.exec(raw)?.[1].toLowerCase();
+  if (!family) return null;
+  for (const id of [`${family}${suffix}`, family]) if (has(id) && !has(id).resolves) return id;
   return null;
 }
 

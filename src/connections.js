@@ -127,6 +127,14 @@ function isAnthropic(address) {
   }
 }
 
+/** Whether a connection's requests go to Anthropic itself, by its own model ids: no gateway, and none of the clouds. `user` is readUserSettings(). */
+export function goesToAnthropic(connection, env, user = { env: {} }) {
+  if (connection.kind === "anthropic") return true;
+  if (connection.kind !== "login") return false;
+  const all = { ...env, ...user.env };
+  return !cloudIn(all) && (!all.ANTHROPIC_BASE_URL?.trim() || isAnthropic(all.ANTHROPIC_BASE_URL));
+}
+
 /** An address as people read it: its host, never a user name, password or query that may be in it. */
 function hostOf(address) {
   try {
