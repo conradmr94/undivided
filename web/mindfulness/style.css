@@ -3,8 +3,8 @@
  * Behind everything is a horizon with a single light on it, drawn on one canvas (scene.js). The horizon is at the same height on every
  * screen, --line-b from the foot of the window, and it is the line you write on. So every screen is the same three places: over the line
  * (.above) one thing to read; on it (.sill) one thing to write or to press; under it (.under) small words, in two rows: what is so, and what
- * you can do. Going from one screen to another changes the words and nothing else. There are no cards, no boxes and no icons in the frame,
- * one left edge (--x), and three sizes of type. One colour means one thing: warm is "this needs you".
+ * you can do. Going from one screen to another changes the words and nothing else. What can be pressed has a shape and an icon, a project
+ * has a picture (look.css, icons.css, art.js), and there is one left edge (--x), and three sizes of type. One colour means one thing: warm is "this needs you".
  *
  * This file has the tokens and what every screen shares. Each concern has a stylesheet of its own beside its script; index.html links them all, this one first.
  *
@@ -35,6 +35,20 @@
   --page-ink-code: light-dark(#2a251e, #d5dce2);
   --page-ink-add: light-dark(#163f22, #c3e4d3);
   --page-ink-del: light-dark(#6a2013, #eebfb5);
+
+  /* a thing to press that goes on with the work: the one light thing on the page (dark in daylight) */
+  --go-ground: light-dark(#2a251e, #e9eef2);
+  --go-ink: light-dark(#fbf9f4, #11161c);
+
+  /* the pictures of the projects (art.js): the sky, the land, what is lit and what is in shadow, before the project's hue is mixed in */
+  --art-sky: light-dark(#efe6d6, #10161d);
+  --art-land: light-dark(#cbbda6, #10161d);
+  --art-field: light-dark(#ebe2d1, #16202a);
+  --art-shade: light-dark(#5d5143, #0a0e13);
+  --art-lit: light-dark(#fffaf0, #fff4e6);
+  --art-line: light-dark(#4a4034, #fff4e6);
+  --art-stone: light-dark(#a59a8c, #a3a4a8);
+  --hue: transparent; /* the project's own, set where one is shown */
 
   /* not text: the hairlines, the line under a place to write (3:1), the line that has the cursor, a shadow */
   --line: light-dark(rgba(46, 38, 26, 0.16), rgba(235, 242, 248, 0.1));

@@ -82,7 +82,7 @@ test("the interface reaches only the store", () => {
       }
     }
     if (file.endsWith(".css")) {
-      assert.ok(!/https?:\/\/|@import|url\(\s*["']?(?!data:)/i.test(src), `${rel} loads nothing remote or imported`);
+      assert.ok(!/https?:\/\/|@import|url\(\s*["']?(?!data:)/i.test(src.replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, "")), `${rel} loads nothing remote or imported`);
     }
   }
 });

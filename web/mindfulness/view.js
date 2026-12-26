@@ -61,7 +61,8 @@ import { createAgain } from "./again.js";
 import { createDay } from "./day.js";
 import { createKeys } from "./keys.js";
 import { rootOf } from "./words.js";
-import { keepWritten, takeWritten } from "./common.js";
+import { drawArt, hueOf } from "./art.js";
+import { keepWritten, setProp, takeWritten } from "./common.js";
 
 /**
  * What the files of the page share. Only view.js writes `state`, `meta`, `which` and `seen`.
@@ -167,12 +168,23 @@ export function createView(actions, kit, own) {
     const t = Date.parse(iso ?? "");
     return Number.isFinite(t) ? t : null;
   };
+  const hereArt = $("here-art");
+  let artOf; // the project whose picture is in the head
+  function showArt(cwd) {
+    if (cwd === artOf) return;
+    artOf = cwd;
+    hereArt.textContent = "";
+    const art = drawArt(document, cwd, { detail: false });
+    if (art) hereArt.append(art);
+    setProp($("session-screen"), "--hue", hueOf(cwd));
+  }
   /** The light says what the words on the screen say: how this session stands, or on the overview what the large sentence begins with. */
   function light(inSession) {
     const { state, meta, seen } = page;
     if (inSession) {
       const cwd = rootOf(state.cwd ?? seen?.cwd ?? arrive.goingTo ?? null);
       const stands = meta.reading || isUnheard(meta) ? "closed" : standsOf(state);
+      showArt(cwd);
       return scene.set({ cwd, stands, began: beganAt(state), since: stands === "working" ? null : sinceAt(state), land: moments.land });
     }
     const open = (meta.sessions ?? []).filter((x) => !x.ended);

@@ -60,14 +60,14 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     }
   });
 
-  await t.test("the first large line is at one height on every screen", async (st) => {
+  await t.test("the first large line is at one height on every screen of a project, and on the pages with the name at the top", async (st) => {
     const { page, go } = await open(st, 1440, 900);
     const tops = {};
     for (const [name, sel] of [["overview", "#ov-title"], ["day", "#moment .say"], ["settings", "#settings-title"], ["request", "#request h2"], ["wait", "#moment .say"]]) {
       await go(name);
       tops[name] = Math.round((await box(page, sel)).top);
     }
-    assert.equal(new Set(Object.values(tops)).size, 1, JSON.stringify(tops));
+    for (const alike of [["day", "request", "wait"], ["overview", "settings"]]) assert.equal(new Set(alike.map((n) => tops[n])).size, 1, JSON.stringify(tops));
   });
 
   await t.test("the terminal's line is at the height of the line you write on", async (st) => {

@@ -138,7 +138,7 @@ test("W2 the page asks for nothing outside its folder", (t) => {
   assert.deepEqual([...html.matchAll(/https?:\/\/[^"\s<]+/g)].map((m) => m[0]), [repository()]);
   for (const name of site.names.filter((n) => n.endsWith(".css"))) {
     const css = site.text(name).replace(/\/\*[\s\S]*?\*\//g, "");
-    assert.doesNotMatch(css, /https?:|@import/, name);
+    assert.doesNotMatch(css.replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, ""), /https?:|@import/, name); // an icon written in the sheet is fetched from nowhere: the address in it is only SVG's name
     for (const [, to] of css.matchAll(/url\(\s*["']?([^"')]+)/g)) if (!to.startsWith("data:") && !to.startsWith("#")) assert.ok(site.names.includes(path.posix.join(path.posix.dirname(name), to)), `${name}: ${to}`);
   }
   assert.ok(site.names.includes("LICENSE") && site.names.includes(".nojekyll"));

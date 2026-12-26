@@ -248,7 +248,7 @@ test("text is readable, in the dark and in daylight, on every surface and over t
         const l = luminance(hexOf(rgb));
         if (worst === null || (day ? l < worst.l : l > worst.l)) worst = { l, hex: hexOf(rgb), i, j };
       }
-      for (const ink of inks) {
+      for (const ink of inks.filter((n) => familyOf(n) === "page")) { // the words of a light button are on the button, never on the scene
         const c = contrast(pairOf(props[ink])[day ? 0 : 1], worst.hex);
         assert.ok(c >= 7, `${name}, ${day ? "daylight" : "dark"}, ${warm ? "warm" : "plain"}: ${ink} over ${worst.hex} at ${worst.i},${worst.j} is ${c.toFixed(2)}:1, under 7:1`);
       }
@@ -720,7 +720,7 @@ test("decoration holds no text and is hidden from screen readers", async (t) => 
   }
 });
 
-test("the overview at a glance: one sentence in names, one line for each project, and nothing that is a picture, a badge or a count", async (t) => {
+test("the overview at a glance: one sentence in names, one line for each project with its picture, and no badge or count", async (t) => {
   const w = await mindful(t, {
     sessions: [live("LA", "/work/alpha", { phase: "waiting", waiting: 1, waitingFor: "Write notes.txt" }), live("LB", "/work/beta", { phase: "working", now: { kind: "command", exact: "npm test" }, turnMs: 12 * 60_000 })],
     past: [pastRow(PAST_GAMMA, "/work/gamma", "one", 0.1), pastRow("eeeeeeee-0000-4000-8000-000000000006", "/work/zeta", "four", 100)],
@@ -734,10 +734,10 @@ test("the overview at a glance: one sentence in names, one line for each project
   assert.equal(seen("/work/gamma"), "Next time: ask about the third table", "a project at rest: the line you left there");
   assert.equal(seen("/work/zeta"), "4 days ago", "or when it was last active");
   assert.deepEqual(w.doc.querySelectorAll("li.project").map((li) => li.dataset.cwd), ["/work/alpha", "/work/beta", "/work/gamma", "/work/zeta"], "what waits, what works, then the newest");
-  assert.equal(w.$("projects").querySelectorAll("canvas, img, svg").length, 0, "no picture");
-  // The pictures an earlier version drew, and the choice of one, are gone; what was saved for them is not touched.
-  assert.ok(!fs.existsSync(path.join(THEME, "art.js")));
-  for (const f of fs.readdirSync(THEME).filter((x) => x.endsWith(".js"))) assert.doesNotMatch(fs.readFileSync(path.join(THEME, f), "utf8"), /undivided\.(art|picture|pictures)\b/, `${f} neither reads nor removes them`);
+  const { artFor } = await import(pathToFileURL(path.join(THEME, "art.js")).href);
+  for (const li of w.doc.querySelectorAll("li.project")) assert.equal(li.querySelector(".art").getAttribute("aria-hidden"), "true", "each has its picture, which says nothing to a screen reader");
+  assert.deepEqual(artFor("/work/alpha"), artFor("/work/alpha/"), "it comes from the folder alone");
+  assert.notEqual(artFor("/work/alpha").seed, artFor("/work/beta").seed);
 });
 
 test("a calm request card: its key help waits behind a small Keys disclosure, still in the card", async (t) => {

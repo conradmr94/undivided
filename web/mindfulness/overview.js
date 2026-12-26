@@ -1,6 +1,6 @@
 // Mindfulness: the overview. One large sentence says, in names, what needs an answer and what is at work; under it the projects, one line each, with what it
-// wants of you, what it is doing and for how long, or the line you left there. The box that finds one stands on the line. Nothing here is a picture or a
-// count. Going into a project is arrive.js's, the pages that open in place of this one are pages.js's, and the end of the day is day.js's. The words are
+// wants of you, what it is doing and for how long, or the line you left there. The box that finds one stands on the line. Each has its picture
+// (art.js), and there are no counts. Going into a project is arrive.js's, the pages that open in place of this one are pages.js's, and the end of the day is day.js's. The words are
 // words.js's; its look is overview.css.
 import { el, put } from "../kit/dom.js";
 import { setTextIfChanged, displayName } from "../kit/composer.js";
@@ -10,7 +10,8 @@ import { capital, gather, headline, headlineShort, hrefOf, isAside, keyOf, match
 import { createWelcome } from "./welcome.js";
 import { createBelow } from "./below.js";
 import { createFit } from "./fit.js";
-import { plainClick, saySentence } from "./common.js";
+import { drawArt, hueOf } from "./art.js";
+import { plainClick, saySentence, setProp } from "./common.js";
 
 /** @param {import("./view.js").Page} page */
 export function createOverview(page) {
@@ -207,6 +208,7 @@ export function createOverview(page) {
     const li = el("li", { class: "project" });
     if (p.cwd !== null) li.dataset.cwd = p.cwd;
     li.dataset.key = keyOf(p);
+    setProp(li, "--hue", hueOf(p.cwd));
     const w = projectWords(p, liveById, now);
     li.dataset.stands = w.stands;
     li.classList.toggle("old", w.old);
@@ -221,7 +223,7 @@ export function createOverview(page) {
       : el("span", { class: "about", title: `${w.say}${w.there ?? ""}` });
     if (!next) saySentence(about, w.say);
     if (w.there && !next) about.append(el("span", { class: "of", text: w.there }));
-    const go = el("a", { class: "go", href: href ?? "#", tabIndex: -1 }, el("span", { class: "name", text: name, title: p.cwd ?? name }), " ", about);
+    const go = el("a", { class: "go", href: href ?? "#", tabIndex: -1 }, put(el("span", { class: "art", "aria-hidden": "true" }), drawArt(document, p.cwd)), el("span", { class: "name", text: name, title: p.cwd ?? name }), " ", about);
     go.addEventListener("click", (e) => {
       if (!plainClick(e)) return;
       e.preventDefault();
