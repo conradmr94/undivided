@@ -1,5 +1,6 @@
 /* A new session (fresh.js): one question, close over the line that answers it; under the line, one sentence of choices. */
-.fresh .above { display: flex; flex-direction: column; padding-bottom: 1.4rem; -webkit-mask-image: linear-gradient(to bottom, transparent, black 3rem); mask-image: linear-gradient(to bottom, transparent, black 3rem); }
+.fresh .above { display: flex; flex-direction: column; padding-top: max(var(--top), 4.4rem); padding-bottom: 1.4rem; -webkit-mask-image: linear-gradient(to bottom, transparent 3rem, black 4.4rem); mask-image: linear-gradient(to bottom, transparent 3rem, black 4.4rem); }
+@media (max-height: 380px) { .fresh .above { padding-top: 3.4rem; -webkit-mask-image: none; mask-image: none; } }
 .fresh .above > * { flex: none; }
 .fresh .say { margin-top: auto; max-width: none; text-wrap: wrap; }
 /* the project and the mark after it stay together, on a line of their own when they do not fit; a very long name gives way in its middle (fresh.js) */
@@ -39,6 +40,7 @@ body:has(#fresh:not([hidden])) #error { display: none; }
 
 /* a small window: attaching and the way back are at the top, so the sentence has the room under the line */
 @media (max-width: 44rem) and (min-height: 380.02px), (max-height: 700px) and (min-height: 380.02px) {
+  .fresh > .top-back { display: none; }
   .fresh .under-do { position: absolute; z-index: 1; top: 0.9rem; left: var(--x); right: var(--x); flex-direction: row-reverse; justify-content: space-between; }
-  .fresh .above { padding-top: 4.4rem; -webkit-mask-image: linear-gradient(to bottom, transparent 3rem, black 4.4rem); mask-image: linear-gradient(to bottom, transparent 3rem, black 4.4rem); }
+  .fresh .above { padding-top: 4.4rem; }
 }

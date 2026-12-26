@@ -720,18 +720,18 @@ test("decoration holds no text and is hidden from screen readers", async (t) => 
   }
 });
 
-test("the overview at a glance: one sentence in names, one line for each project with its picture, and no badge or count", async (t) => {
+test("the overview at a glance: no summary over it, one row for each project with its picture, and no badge or count", async (t) => {
   const w = await mindful(t, {
     sessions: [live("LA", "/work/alpha", { phase: "waiting", waiting: 1, waitingFor: "Write notes.txt" }), live("LB", "/work/beta", { phase: "working", now: { kind: "command", exact: "npm test" }, turnMs: 12 * 60_000 })],
     past: [pastRow(PAST_GAMMA, "/work/gamma", "one", 0.1), pastRow("eeeeeeee-0000-4000-8000-000000000006", "/work/zeta", "four", 100)],
     lines: { projects: { "/work/gamma": { next: { text: "ask about the third table", at: 1 } }, "/work/alpha": { next: { text: "not now", at: 1 } } }, sessions: {} },
   });
   await w.clock(2500);
-  assert.equal(w.$("ov-title").textContent, "alpha needs an answer. beta is at work. The rest can wait.");
+  assert.equal(w.$("ov-title").textContent, "Projects");
   const seen = (cwd) => w.page.text(w.project(cwd).querySelector(".about"));
   assert.equal(seen("/work/alpha"), "Wants to write notes.txt", "what it wants, before anything else");
   assert.match(seen("/work/beta"), /12 minutes so far$/, "on what, and for how long");
-  assert.equal(seen("/work/gamma"), "Next time: ask about the third table", "a project at rest: the line you left there");
+  assert.match(seen("/work/gamma"), /ago\. Next time: ask about the third table$/, "a project at rest: the line you left there");
   assert.equal(seen("/work/zeta"), "4 days ago", "or when it was last active");
   assert.deepEqual(w.doc.querySelectorAll("li.project").map((li) => li.dataset.cwd), ["/work/alpha", "/work/beta", "/work/gamma", "/work/zeta"], "what waits, what works, then the newest");
   const { artFor } = await import(pathToFileURL(path.join(THEME, "art.js")).href);
@@ -1173,8 +1173,8 @@ test("leaving: a page says where the work stands and what you asked, and takes o
   // The session goes on: what is said of it follows the list.
   w.lists.sessions = [live("LA", "/work/alpha", { phase: "waiting", waiting: 1, waitingFor: "Write chart.js" }), live("LB", "/work/beta", { phase: "idle" })];
   await w.clock(2100);
-  assert.equal(left(w), "You have left alpha.", "the large sentence says that it needs an answer");
-  assert.match(w.$("ov-title").textContent, /^alpha needs an answer\./);
+  assert.equal(left(w), "You have left alpha.", "its row says that it needs an answer");
+  assert.match(w.page.text(w.project("/work/alpha")), /Wants to write chart\.js/);
   w.lists.sessions = [live("LA", "/work/alpha", { phase: "finished", turnOk: true }), live("LB", "/work/beta", { phase: "idle" })];
   await w.clock(2100);
   assert.equal(left(w), "You have left alpha. It has finished.");

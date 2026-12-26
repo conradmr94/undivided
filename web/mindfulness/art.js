@@ -6,6 +6,7 @@
 //
 //   artFor(cwd)                         -> { hue, rgb, composition, seed }   what the picture of that folder is made of
 //   hueOf(cwd)                          -> "rgb(r g b)"                      the project's colour, for --hue
+//   frameArt(document, frame, cwd, o)   puts the picture in its frame, unless it is there; and --hue on `o.on`, when given
 //   drawArt(document, cwd, { detail })  -> SVGElement | null                 the picture (null where the document cannot make SVG)
 
 const NS = "http://www.w3.org/2000/svg";
@@ -354,4 +355,16 @@ function ensureDefs(document) {
         s("feTurbulence", { type: "fractalNoise", baseFrequency: "0.85", numOctaves: 2, stitchTiles: "stitch", seed: 7 }),
         s("feColorMatrix", { values: "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0" }))));
   document.body.append(defs);
+}
+
+const framed = new WeakMap(); // frame -> the folder whose picture is in it
+/** The picture of a folder in its frame, drawn once for each folder it comes to show. */
+export function frameArt(document, frame, cwd, { detail = true, on = null } = {}) {
+  if (framed.has(frame) && framed.get(frame) === cwd) return frame;
+  framed.set(frame, cwd);
+  frame.textContent = "";
+  const art = drawArt(document, cwd, { detail });
+  if (art) frame.append(art);
+  on?.style?.setProperty?.("--hue", hueOf(cwd));
+  return frame;
 }

@@ -23,6 +23,8 @@ import { modeLabel, modelName, effortLabel } from "../kit/format.js";
 import { displayName, setTextIfChanged } from "../kit/composer.js";
 import { folderInside, folderSteps, isWholePath } from "../kit/portfolio.js";
 import { createComposer } from "../kit/composer-ui.js";
+import { backAtTop } from "./common.js";
+import { frameArt } from "./art.js";
 
 const COMMANDS_DELAY_MS = 500; // how long a typed or browsed-to folder must be still before its commands are asked for
 
@@ -38,7 +40,7 @@ const COMMANDS_DELAY_MS = 500; // how long a typed or browsed-to folder must be 
  *   capabilitiesOf?: (name: string) => Promise<{ ok: boolean, capabilities?: object, error?: string }>, openConnections?: () => void }} actions
  */
 export function createFresh(document, actions) {
-  const back = el("button", { type: "button", text: "Back", title: "Back to projects (Esc)" });
+  const back = el("button", { type: "button", text: "Back", title: "Back (Esc)" });
   const title = el("h1", { id: "fresh-title", class: "say", tabIndex: -1 });
   const path = el("input", { id: "fresh-path", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false, placeholder: "/path/to/the/folder" });
   path.setAttribute("aria-label", "Folder");
@@ -98,10 +100,11 @@ export function createFresh(document, actions) {
   title.append(about, el("span", { class: "tail" }, project, mark));
   // What there is to know of the choices stands over the line, by what is written: under it there is room for the sentence and no more. In a window too
   // short for all of it, the question goes up out of sight before what was just said does.
-  const above = el("div", { class: "above" }, title, pathRow, whereSay, browser, modelPart, runsSay, runsNeed);
+  const art = el("span", { class: "art", "aria-hidden": "true", hidden: true }); // of the project it is for, once one is chosen
+  const above = el("div", { class: "above" }, art, title, pathRow, whereSay, browser, modelPart, runsSay, runsNeed);
   const near = () => void (browser.hidden && (above.scrollTop = above.scrollHeight));
   const node = el("section", { id: "fresh", class: "pane fresh", hidden: true },
-    above, form,
+    backAtTop("Back", "Back (Esc)", () => actions.close()), above, form,
     el("div", { class: "under" }, el("div", { class: "under-say" }, opts), el("div", { class: "under-do" }, attach, back)));
   node.setAttribute("aria-labelledby", "fresh-title");
 
@@ -145,6 +148,8 @@ export function createFresh(document, actions) {
    */
   function wantCommands(delay = 0) {
     const cwd = folderNow();
+    art.hidden = !isWholePath(cwd) || typed();
+    if (!art.hidden) frameArt(document, art, cwd);
     if (cwd === commandsFor) return;
     commandsFor = cwd;
     commandsSeq++;

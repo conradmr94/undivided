@@ -92,18 +92,19 @@ async function shoot() {
   }
   const allow = page.locator("#request").getByRole("button", { name: /^Allow/ }).first();
   const harbor = page.locator("#projects").getByText("harbor-map", { exact: true }).first();
-  const title = (text) => page.locator("#ov-title").getByText(text).waitFor();
+  const stands = (name, how) => page.locator(`li.project[data-stands="${how}"]`).filter({ hasText: name }).first().waitFor();
 
   try {
     // Before the film: the first request is allowed, and the line in the head is written.
     await page.goto(srv.origin);
-    await title("harbor-map needs an answer.");
+    await stands("harbor-map", "waiting");
     await harbor.click();
     await allow.click();
     await page.fill("#here-one", HERE);
     await page.keyboard.press("Enter");
     await page.keyboard.press("Control+Shift+S");
-    await title("harbor-map and tide-journal are at work.");
+    await stands("harbor-map", "working");
+    await stands("tide-journal", "working");
 
     await shot("the overview", () => page.reload(), 3000);
     await film(3600);

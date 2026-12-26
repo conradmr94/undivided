@@ -1,19 +1,17 @@
-// Mindfulness: the overview's large sentence and the project it speaks of are in sight together. In large words, in a low window or with long names the
+// Mindfulness: the overview's title and its first project are in sight together. In large words, in a low window or with long names the
 // sentence could fill the screen and leave no project on it. So it is set smaller, by one step at a time, until the first project of the list (the one that
-// waits, when one does) stands whole above the fade at the foot. The last steps say less, since the rows say it too: only the first sentence, then that
-// one without its names. The very last, for a low window in large words, takes the air over the sentence and most of the fades as well. Where there is room
+// waits, when one does) stands whole above the fade at the foot. The last steps, for a low window in large words, take the air over it and most of the fades as well. Where there is room
 // nothing is changed. It is measured, because how many lines a name takes depends on the face, the size, the width and the name. All of it happens
 // before the page is painted, so nothing is seen to jump. The sizes are overview.css's ([data-fit]).
 
 export const STEPS = 6;
-const SHORT = 5; // from this step on the sentence is in its shortest form
 
 /**
- * @param {{ scroller: HTMLElement, title: HTMLElement, first: () => HTMLElement | null, say?: (short: boolean) => void, settle?: () => void, still?: () => boolean }} parts
- *   `first`: what has to be in sight, as the element whose children are its words; `say`: writes the sentence, whole or in its shortest form; `settle`: called after each step, for what else changes with it;
+ * @param {{ scroller: HTMLElement, title: HTMLElement, first: () => HTMLElement | null, settle?: () => void, still?: () => boolean }} parts
+ *   `first`: what has to be in sight, as the element whose children are its words; `settle`: called after each step, for what else changes with it;
  *   `still`: true while the sentence keeps the size it has (someone is typing to find a project, and the first row is another with every letter)
  */
-export function createFit({ scroller, title, first, say = () => {}, settle = () => {}, still = () => false }) {
+export function createFit({ scroller, title, first, settle = () => {}, still = () => false }) {
   /** How far under the last clear line of the screen the row's words end, in px; null when there is nothing to measure. */
   function over() {
     const row = first();
@@ -27,13 +25,11 @@ export function createFit({ scroller, title, first, say = () => {}, settle = () 
     if (still() || over() === null) {
       // Nothing to measure now. With no project at all there is nothing to make room for either.
       if (!first() && !still()) delete title.dataset.fit;
-      say(Number(title.dataset.fit ?? 0) >= SHORT);
       return void settle();
     }
     for (let step = 0; step <= STEPS; step++) {
       if (step) title.dataset.fit = String(step);
       else delete title.dataset.fit;
-      say(step >= SHORT);
       settle();
       if (over() <= 0) return;
     }

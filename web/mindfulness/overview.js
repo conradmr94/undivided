@@ -1,17 +1,17 @@
-// Mindfulness: the overview. One large sentence says, in names, what needs an answer and what is at work; under it the projects, one line each, with what it
-// wants of you, what it is doing and for how long, or the line you left there. The box that finds one stands on the line. Each has its picture
-// (art.js), and there are no counts. Going into a project is arrive.js's, the pages that open in place of this one are pages.js's, and the end of the day is day.js's. The words are
+// Mindfulness: the overview. The projects, one row each, and beside each what was done there and how it stands: what it wants of you, what it is doing and
+// for how long, or when it came to rest and the line you left. Nothing over the list repeats it. The box that finds one stands on the line. Each has its
+// picture (art.js), and there are no counts. Going into a project is arrive.js's, the pages that open in place of this one are pages.js's, and the end of the day is day.js's. The words are
 // words.js's; its look is overview.css.
 import { el, put } from "../kit/dom.js";
 import { setTextIfChanged, displayName } from "../kit/composer.js";
 import { projects } from "../kit/portfolio.js";
-import { projectBehind, projectStands } from "../kit/stands.js";
-import { capital, gather, headline, headlineShort, hrefOf, isAside, keyOf, matches, namesOf, projectWords, SHOWN, targetOf } from "./words.js";
+import { projectStands } from "../kit/stands.js";
+import { capital, gather, hrefOf, isAside, keyOf, matches, namesOf, projectWords, SHOWN, targetOf, workOf } from "./words.js";
 import { createWelcome } from "./welcome.js";
 import { createBelow } from "./below.js";
 import { createFit } from "./fit.js";
-import { drawArt, hueOf } from "./art.js";
-import { plainClick, saySentence, setProp } from "./common.js";
+import { frameArt } from "./art.js";
+import { plainClick, saySentence } from "./common.js";
 
 /** @param {import("./view.js").Page} page */
 export function createOverview(page) {
@@ -25,8 +25,6 @@ export function createOverview(page) {
   const news = el("p", { id: "ov-news", class: "sr", role: "status" }); // for a screen reader: what has started to need an answer while the page is open
   title.parentNode.insertBefore(news, leftSay);
 
-  let sentences = []; // the large sentence, and its shortest form (fit.js), as last made
-  let shortly = null;
   let allProjects = [];
   let dataFrom = [null, null];
   let ovSig = null;
@@ -44,7 +42,7 @@ export function createOverview(page) {
   nodes.projects.parentNode.insertBefore(welcome.node, nodes.projects);
   const below = createBelow(nodes.projects.parentNode, () => (welcome.isShown ? $("welcome-begin") : [...nodes.projects.querySelectorAll("a.go")].at(-1))?.focus({ preventScroll: true }));
   nodes.filter.parentNode.append(below.node);
-  const { fit } = createFit({ scroller: nodes.projects.parentNode, title, first: () => nodes.projects.querySelector("a.go"), say: (short) => sayHeadline(short && shortly ? [shortly] : sentences), settle: () => below.check(), still: () => Boolean(nodes.filter.value.trim()) });
+  const { fit } = createFit({ scroller: nodes.projects.parentNode, title, first: () => nodes.projects.querySelector("a.go"), settle: () => below.check(), still: () => Boolean(nodes.filter.value.trim()) });
   let readySeq = 0;
   let readyState = null;
   /** Whether a session could start at all: asked while the welcome shows, so what has to be done first is said before anything is tried. */
@@ -64,10 +62,10 @@ export function createOverview(page) {
     const held = document.activeElement;
     const had = welcome.contains(held);
     // With no project there is nothing to find and no day to close, and there is one way to begin: the welcome's own, on the line.
-    for (const n of [nodes.filter, nodes.newSession, $("close-day")]) n.hidden = on;
+    for (const n of [nodes.filter, nodes.newSession, nodes.newProject, $("close-day")]) n.hidden = on;
     welcome.show(on);
     if (!on) return void (had && nodes.newSession.focus());
-    if (held === nodes.filter || held === nodes.newSession || held === document.body) welcome.focus();
+    if (held === nodes.filter || held === nodes.newSession || held === nodes.newProject || held === document.body) welcome.focus();
     askReady();
   }
 
@@ -156,13 +154,7 @@ export function createOverview(page) {
     const read = meta.sessions !== null && (meta.past !== null || Boolean(meta.pastError));
     // Both lists have been read and there is nothing to show: a newcomer, or someone whose only sessions are in scratch folders.
     showWelcome(!q.trim() && !found.length && read && !meta.pastError);
-    const called = (list) => list.map((p) => displayName(p.name));
-    shortly = welcome.isShown || meta.silent ? null : headlineShort({ waiting, working });
-    sentences = welcome.isShown ? [welcome.title] : meta.silent ? ["Undivided is not answering."] : meta.sessions === null ? [] : headline({
-      waiting: called(waiting), working: called(working), others: allProjects.length - waiting.length - working.length,
-      behind: called(allProjects.filter((p) => !waiting.includes(p) && !working.includes(p) && projectBehind(p.sessions))),
-      failed: called(allProjects.filter((p) => isNews(p, liveById, lines))),
-    });
+    setTextIfChanged(title, welcome.isShown ? welcome.title : meta.silent ? "Undivided is not answering." : "Projects");
     setTextIfChanged(leftSay, page.leave.said());
     sayNews(waiting);
     const words = [];
@@ -174,18 +166,6 @@ export function createOverview(page) {
     if (q.trim() && !found.length) words.push("No project matches. Clear the box to see them all.");
     setTextIfChanged(ovStatus, words.join(" "));
     fit();
-  }
-
-  /** The large sentence, as the sentences it is made of: each is kept whole on a line where it fits, and what matters less than the first is quieter. */
-  function sayHeadline(parts) {
-    if (title.textContent === parts.join(" ")) return;
-    title.textContent = "";
-    title.classList.toggle("long", parts.join(" ").length > 90);
-    parts.forEach((words, i) => {
-      const one = el("span", { class: i ? "then" : "first" });
-      saySentence(one, words);
-      title.append(...(i ? [" "] : []), one);
-    });
   }
 
   /** What starts to need an answer while this page is looked at is said to a screen reader, once. In a session that is elsewhere.js's. */
@@ -208,7 +188,6 @@ export function createOverview(page) {
     const li = el("li", { class: "project" });
     if (p.cwd !== null) li.dataset.cwd = p.cwd;
     li.dataset.key = keyOf(p);
-    setProp(li, "--hue", hueOf(p.cwd));
     const w = projectWords(p, liveById, now);
     li.dataset.stands = w.stands;
     li.classList.toggle("old", w.old);
@@ -218,12 +197,13 @@ export function createOverview(page) {
     const name = displayName(p.name);
     // What needs you or is at work says so; a project at rest shows the line you left there, if you left one.
     const next = w.stands === "waiting" || w.stands === "working" || w.behind || li.classList.contains("news") ? "" : lines.next(p.cwd);
-    const about = next
-      ? el("span", { class: "about", title: `${next}\n${w.say}${w.there ?? ""}` }, el("span", { class: "of", text: `${w.there ? `${capital(w.there.slice(2))}. ` : ""}Next time: ` }), el("span", { class: "mine", dir: "auto", text: next }))
-      : el("span", { class: "about", title: `${w.say}${w.there ?? ""}` });
-    if (!next) saySentence(about, w.say);
-    if (w.there && !next) about.append(el("span", { class: "of", text: w.there }));
-    const go = el("a", { class: "go", href: href ?? "#", tabIndex: -1 }, put(el("span", { class: "art", "aria-hidden": "true" }), drawArt(document, p.cwd)), el("span", { class: "name", text: name, title: p.cwd ?? name }), " ", about);
+    const about = el("span", { class: "about", title: `${w.say}${w.there ?? ""}${next ? `\n${next}` : ""}` });
+    saySentence(about, w.say);
+    if (w.there) about.append(el("span", { class: "of", text: w.there }));
+    if (next) about.append(el("span", { class: "of", text: ". Next time: " }), el("span", { class: "mine", dir: "auto", text: next }));
+    const work = workOf(p);
+    const go = el("a", { class: "go", href: href ?? "#", tabIndex: -1 }, frameArt(document, el("span", { class: "art", "aria-hidden": "true" }), p.cwd, { on: li }), el("span", { class: "name", text: name, title: p.cwd ?? name }), " ",
+      put(el("span", { class: "facts" }), work ? el("span", { class: "work", dir: "auto", text: work, title: work }) : null, " ", about));
     go.addEventListener("click", (e) => {
       if (!plainClick(e)) return;
       e.preventDefault();

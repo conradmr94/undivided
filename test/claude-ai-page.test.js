@@ -484,7 +484,6 @@ test("the quiet view, the way out, the end of the day and the other sessions say
   const about = w.project("/work/alpha").querySelector(".about");
   assert.equal(about.textContent, "Running npm test, on claude.ai too");
   assert.equal(about.querySelector(".of").textContent, ", on claude.ai too");
-  assert.ok(!/claude\.ai/.test(text(w, "ov-title")), "not in the headline");
   w.$("close-day").click();
   await w.clock(50);
   w.$("moment-press").click();
@@ -507,7 +506,7 @@ test("the list of projects says it before your own line, which can be cut, and t
   });
   await w.clock(2500);
   const about = w.project("/work/alpha").querySelector(".about");
-  assert.match(w.page.text(about), /^On claude\.ai too\. Next time: a line that is longer than its row$/);
+  assert.match(w.page.text(about), /^Finished, on claude\.ai too\. Next time: a line that is longer than its row$/);
   assert.match(about.title, /on claude\.ai/, "and the row's title, for one who points at it");
   w.project("/work/alpha").querySelector("a.go").click();
   await w.clock(1000);

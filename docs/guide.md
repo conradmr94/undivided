@@ -88,11 +88,13 @@ Every screen has the same three places: one thing to read, a line you write or p
 
 ### Your projects
 
-![The page of projects: "harbor-map needs an answer. tide-journal is at work. kiln-log was stopped by an error." Under it are eight projects, each with one fact beside its name. The projects and the agent in the picture are made up.](images/overview.png)
+![The page of projects: a list with a small picture and a name for each, and beside it what was worked on there last and how it stands. The projects and the agent in the picture are made up.](images/overview.png)
 
-The first line says what matters now, by name: who needs an answer, who is at work, and that the rest can wait. Under it is a list of your projects, each with one fact: what it is waiting for, what it is doing and for how long, the line you left for next time, or when you were last there.
+Each project has a row with a picture of its own, drawn from its folder's name. Beside the name is what was worked on there last, by the name of the session, and under that how it stands: what it is waiting for, what it is doing and for how long, or when it was last active, with the line you left for next time.
 
 Type to find a project. Enter opens the only match, or the one that waits on you. A project with several sessions shows the list of them first, unless one of them needs an answer.
+
+**New project**, on the projects page, asks which folder the work is in: type its path or look through the folders, and its first session begins there. The folder has to exist already.
 
 **New session** asks what you want to do, and in which folder: one of your projects, an empty folder, or another one. Under your answer is one sentence with the other choices in it: how it asks before it acts, the model, the effort, and the connection. Each can be changed there.
 

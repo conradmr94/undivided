@@ -20,11 +20,14 @@ const pick = (w, id, value) => {
   w.$(id).dispatchEvent({ type: "change", bubbles: true });
 };
 
-test("the overview: each sentence of the large one is a piece of its own, and only the first is loud", async (t) => {
+test("the overview: no sentence sums the projects up; each says for itself what was worked on and how it stands", async (t) => {
   const w = await mindful(t, { sessions: [waits("LA", "/work/alpha"), live("LB", "/work/beta")], past: [pastRow(PAST_GAMMA, "/work/gamma", "old", 30)] });
   await w.clock(2500);
-  assert.deepEqual(w.$("ov-title").children.map((n) => [n.className, w.page.text(n)]), [["first", "alpha needs an answer."], ["then", "beta is at work."], ["then", "The rest can wait."]]);
-  assert.equal(text(w, "ov-title"), "alpha needs an answer. beta is at work. The rest can wait.", "and it is read as one");
+  assert.equal(text(w, "ov-title"), "Projects");
+  const row = w.project("/work/gamma");
+  assert.equal(w.page.text(row.querySelector(".work")), "old", "the name of its last session");
+  assert.match(w.page.text(row.querySelector(".about")), /^(Yesterday|.* ago)$/);
+  assert.match(w.page.text(w.project("/work/alpha").querySelector(".about")), /^Wants to write fake\.txt/);
 });
 
 test("the overview: what starts to need an answer is told to a screen reader once, and not what was waiting already", async (t) => {
@@ -32,7 +35,7 @@ test("the overview: what starts to need an answer is told to a screen reader onc
   await w.clock(2500);
   const news = w.$("ov-news");
   assert.equal(news.getAttribute("role"), "status");
-  assert.equal(news.textContent, "", "that one was there when the page was opened: it is in the title");
+  assert.equal(news.textContent, "", "that one was there when the page was opened: its row says it");
   w.lists.sessions = [waits("LA", "/work/alpha"), waits("LB", "/work/beta")];
   await w.clock(2500);
   assert.equal(news.textContent, "beta needs an answer.");
@@ -40,13 +43,13 @@ test("the overview: what starts to need an answer is told to a screen reader onc
   w.lists.sessions = [live("LA", "/work/alpha"), live("LB", "/work/beta")];
   await w.clock(2500);
   assert.equal(news.textContent, "");
-  assert.match(text(w, "ov-title"), /^alpha and beta are at work\.$/);
+  assert.match(text(w, "ov-title"), /^Projects$/);
   w.lists.sessions = [live("LA", "/work/alpha"), waits("LB", "/work/beta")];
   await w.clock(2500);
   assert.equal(news.textContent, "beta needs an answer.");
 });
 
-test("the overview: a server that does not answer is said in the large sentence, after two tries, and taken back when it does", async (t) => {
+test("the overview: a server that does not answer is said in place of the title, after two tries, and taken back when it does", async (t) => {
   const w = await mindful(t, { sessions: [live("LA", "/work/alpha")] });
   await w.clock(2500);
   const list = w.lists.sessions;
@@ -57,7 +60,7 @@ test("the overview: a server that does not answer is said in the large sentence,
   assert.ok(w.project("/work/alpha"), "the projects are still there to see");
   w.lists.sessions = list;
   for (let i = 0; i < 12 && /not answering/.test(text(w, "ov-title")); i++) await w.clock(2500);
-  assert.equal(text(w, "ov-title"), "alpha is at work.");
+  assert.equal(text(w, "ov-title"), "Projects");
   assert.equal(text(w, "ov-status"), "");
 });
 
@@ -240,4 +243,39 @@ test("a new session: the same trouble is said once", async (t) => {
   assert.deepEqual(w.$("fresh").querySelectorAll(".problem").map((n) => n.textContent).filter(Boolean), [why]);
   assert.equal(text(w, "fresh-runs-say"), "");
   assert.match(css("fresh.css"), /body:has\(#fresh:not\(\[hidden\]\)\) #error \{ display: none; \}/, "nor at the top of the window as well");
+});
+
+test("a new project can be begun while there are others, and the way back returns to the word that began it", async (t) => {
+  const w = await mindful(t, { sessions: [live("LA", "/work/alpha")] });
+  await w.clock(2500);
+  const begin = w.$("new-project");
+  assert.deepEqual([begin.hidden, begin.textContent], [false, "New project"]);
+  begin.click();
+  await settle();
+  assert.equal(w.$("fresh").hidden, false);
+  assert.match(text(w, "fresh-title"), /Which folder is the work in\?/);
+  assert.equal(w.$("fresh-project").hidden, true, "a folder is asked for, not one of the projects there are");
+  w.$("fresh").querySelector(".top-back").click();
+  assert.deepEqual([w.$("fresh").hidden, w.$("ov-col").hidden], [true, false]);
+  assert.equal(document.activeElement, begin);
+});
+
+test("a project's page: the way back is at the top too, and a new session begun there goes back to it, by Esc as by Back", async (t) => {
+  const w = await mindful(t, { sessions: [live("LA", "/work/alpha"), live("LB", "/work/alpha")] });
+  await w.clock(2500);
+  w.$("projects").querySelector("a.go").click();
+  await settle();
+  const pane = w.$("projpane");
+  assert.equal(pane.hidden, false);
+  assert.equal(pane.children[0].className, "top-back", "before everything else on the page");
+  for (const back of [() => w.$("fresh").querySelector(".top-back").click(), () => w.press("Escape")]) {
+    pane.querySelector(".sill").querySelector("button").click();
+    await settle();
+    assert.deepEqual([pane.hidden, w.$("fresh").hidden], [true, false]);
+    await back();
+    await settle();
+    assert.deepEqual([pane.hidden, w.$("fresh").hidden], [false, true]);
+  }
+  pane.querySelector(".top-back").click();
+  assert.deepEqual([pane.hidden, w.$("ov-col").hidden], [true, false]);
 });

@@ -1,22 +1,16 @@
-/* The overview (overview.js): a sentence, and a list of names. What needs you is a little more, and what has been still for days a little less. */
+/* The overview (overview.js): a list of names, and what is so beside each. What needs you is a little more, and what has been still for days a little less. */
 .overview .above { scroll-padding-block: 3.2rem; }
-/* one sentence to a line, where it fits: a name is never far from what is said of it */
-#ov-title > span { display: inline-block; }
-#ov-title > .then { color: var(--page-ink-quiet); }
-/* where it would leave no project in sight it is set smaller, and at the last says only what comes first (fit.js) */
+/* where it would leave no project in sight it is set smaller (fit.js) */
 #ov-title[data-fit] { letter-spacing: -0.006em; line-height: 1.34; }
 #ov-title[data-fit="1"] { font-size: calc(1.625rem * var(--text)); }
 #ov-title[data-fit="2"] { font-size: calc(1.375rem * var(--text)); }
 #ov-title:is([data-fit="3"], [data-fit="4"], [data-fit="5"]) { font-size: calc(1.1875rem * var(--text)); }
-#ov-title:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"]) > span { display: inline; }
-#ov-title:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) > .then { display: none; }
 .overview .above:has(> #ov-title[data-fit="5"]) { padding-top: min(var(--top), 4rem); }
 .overview .above:has(> #ov-title[data-fit="6"]) { padding-block: 1.1rem 0.8rem; -webkit-mask-image: linear-gradient(to bottom, transparent, black 0.9rem, black calc(100% - 0.8rem), transparent); mask-image: linear-gradient(to bottom, transparent, black 0.9rem, black calc(100% - 0.8rem), transparent); }
 #ov-title[data-fit="6"] { font-size: calc(1.125rem * var(--text)); }
 #ov-title[data-fit="6"] ~ .projects { --row-pad: 0.35rem; margin-top: 0.4rem; }
-.ov-left { margin-top: 0.8rem; color: var(--page-ink-said); }
 .ov-status { margin-top: 0.8rem; color: var(--page-ink-quiet); max-width: 36rem; }
-.ov-left:empty, .ov-status:empty, #ov-title:empty { display: none; }
+.ov-status:empty, #ov-title:empty { display: none; }
 .projects { margin-top: 1.6rem; }
 .projects:empty { display: none; }
 .list { list-style: none; margin: 0; padding: 0; }

@@ -9,7 +9,8 @@ The first version under this name. It was called cairn before. If you used it th
 ### A new page
 
 - One design for every screen: one thing to read, a line to write on, and small words under it. Dark or daylight; it follows the computer until you choose.
-- The projects page says by name who needs an answer and who is at work, and what each project is doing and for how long.
+- The projects page is a list. Each project has a small picture of its own, and beside its name is what was worked on there last and how it stands.
+- Buttons look like buttons, and those you press often have an icon beside the word. What you said, requests and settings stand on surfaces of their own.
 - Arriving after some hours shows the line you left, what you had asked and how it ended.
 - You can name the one thing you are here to do. It stays in view, and is never sent to the agent.
 - A quiet view for waiting, with one sentence. A bell and a desktop notification, both off until you turn them on, and only for requests that need an answer.
@@ -17,6 +18,9 @@ The first version under this name. It was called cairn before. If you used it th
 - Leaving says where a project stands and keeps one line for next time. "Close the day" does it for every project you were in today.
 - Coming back to the window after a while says what you were here for and what has happened since.
 - Four short pieces to read, if you want one.
+- **New project** stands beside **New session** on the projects page. Before, it was offered only while there was no project yet.
+- The way back is at the top left of a project's page, of a new session and of a session, as well as under the line.
+- Esc on the new-session page goes back to the project it was opened from, as **Back** does.
 - `--demo` opens made-up projects with a fake agent.
 - Beta: one session at a time can be connected to claude.ai, to go on with it in a browser or in the Claude app. It is off until you press **Connect**, on a page that says what is stored there and what can be done from there. See [the guide](docs/guide.md#continue-on-claudeai-beta).
 

@@ -5,6 +5,7 @@ import { displayName, setTextIfChanged } from "../kit/composer.js";
 import { behindWords, projectBehind, projectStands, standsWords } from "../kit/stands.js";
 import { isAside, namesOf } from "./words.js";
 import { isUnheard } from "./wait.js";
+import { frameArt } from "./art.js";
 import { LINE_MAX } from "./lines.js";
 
 const FIRST = ["working", "waiting"]; // the last of these stands first
@@ -40,7 +41,7 @@ export function createDay(page) {
       e.preventDefault();
       (rows[rows.findIndex((x) => x.box === box) + 1]?.box ?? document.getElementById("moment-press")).focus();
     });
-    return { ...r, say, box, node: el("li", {}, el("span", { class: "name", text: r.name, title: r.name }), say, box) };
+    return { ...r, say, box, node: el("li", {}, frameArt(document, el("span", { class: "art", "aria-hidden": "true" }), r.cwd), el("span", { class: "name", text: r.name, title: r.name }), say, box) };
   }
 
   function open() {

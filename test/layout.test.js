@@ -235,7 +235,7 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     assert.deepEqual([await page.locator("#files-tree").isVisible(), await page.locator("#files-back").isVisible()], [true, false], "with room for both, both");
   });
 
-  await t.test("on the overview the project that waits is in sight under the large sentence, in every face and size and with long names", async (st) => {
+  await t.test("on the overview the project that waits is in sight under the title, in every face and size and with long names", async (st) => {
     const { page, go } = await open(st, 390, 844);
     await go("request"); // it waits by now
     const long = { "harbor-map": "customer-notifications-gateway-service", "kiln-log": "infrastructure-provisioning-and-billing-reconciliation" };
@@ -261,12 +261,11 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
             const row = document.querySelector("li.project");
             const end = Math.max(...[...row.querySelector("a.go").children].map((n) => n.getBoundingClientRect().bottom));
             const title = document.getElementById("ov-title");
-            return { stands: row.dataset.stands, under: end - (above.getBoundingClientRect().bottom - parseFloat(getComputedStyle(above).paddingBottom)), scrolled: above.scrollTop, title: title.textContent, big: parseFloat(getComputedStyle(title).fontSize) - parseFloat(getComputedStyle(document.body).fontSize) };
+            return { stands: row.dataset.stands, under: end - (above.getBoundingClientRect().bottom - parseFloat(getComputedStyle(above).paddingBottom)), scrolled: above.scrollTop, big: parseFloat(getComputedStyle(title).fontSize) - parseFloat(getComputedStyle(document.body).fontSize) };
           }, { face, size, width: wide, density });
           const what = `${width}x${height} ${face} ${size} ${wide} ${density}: ${JSON.stringify(seen)}`;
           assert.ok(seen.stands === "waiting" && seen.scrolled === 0 && seen.under <= 1, what);
           assert.ok(seen.big > 0, `and it is still the largest thing there: ${what}`);
-          if (size === "medium" && face === "reading" && !names) assert.match(seen.title, /The rest can wait\.|stopped by an error\./, `where there is room nothing is left out: ${what}`);
         }
       }
     }
