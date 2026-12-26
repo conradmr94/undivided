@@ -15,7 +15,7 @@
 
   // Light, text size, width and density (size.js), the same way: set before the first paint, so the page never jumps. The names must stay the
   // same as in size.js (a test holds them).
-  var SETS = [["light", "undivided.light", ["auto", "dark", "day"]], ["size", "undivided.size", ["small", "medium", "large", "larger"]], ["width", "undivided.width", ["narrow", "medium", "wide", "full"]], ["density", "undivided.density", ["compact", "comfortable", "spacious"]]];
+  var SETS = [["light", "undivided.light", ["auto", "day", "dark"]], ["size", "undivided.size", ["small", "medium", "large", "larger"]], ["width", "undivided.width", ["narrow", "medium", "wide", "full"]], ["density", "undivided.density", ["compact", "comfortable", "spacious"]]];
   for (var s = 0; s < SETS.length; s++) {
     var v = kept(SETS[s][1]);
     if (SETS[s][2].indexOf(v) >= 0) document.documentElement.setAttribute("data-" + SETS[s][0], v);

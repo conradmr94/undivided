@@ -248,7 +248,7 @@ test("text is readable, in the dark and in daylight, on every surface and over t
         const l = luminance(hexOf(rgb));
         if (worst === null || (day ? l < worst.l : l > worst.l)) worst = { l, hex: hexOf(rgb), i, j };
       }
-      for (const ink of inks) {
+      for (const ink of inks.filter((n) => familyOf(n) === "page")) { // the words of a light button are on the button, never on the scene
         const c = contrast(pairOf(props[ink])[day ? 0 : 1], worst.hex);
         assert.ok(c >= 7, `${name}, ${day ? "daylight" : "dark"}, ${warm ? "warm" : "plain"}: ${ink} over ${worst.hex} at ${worst.i},${worst.j} is ${c.toFixed(2)}:1, under 7:1`);
       }
@@ -657,7 +657,7 @@ test("the project just left is the session shown, even when you leave before its
 test("the typeface: three choices, Reading by default, kept, and applied at once without moving the cursor", async (t) => {
   const { FACES, DEFAULT_FACE, FACE_KEY } = await import(pathToFileURL(path.join(THEME, "typeface.js")).href);
   assert.deepEqual(FACES.map((f) => f.id), ["reading", "system", "dyslexia"]);
-  assert.deepEqual(FACES.map((f) => f.label), ["Lexend, with Literata", "This computer's own", "OpenDyslexic"]);
+  assert.deepEqual(FACES.map((f) => f.label), ["Default (Lexend and Literata)", "System", "OpenDyslexic"]);
   assert.equal(DEFAULT_FACE, "reading");
 
   // The stylesheet: one property for the face, a stack for each choice, the system's own as the fallback; code is monospace in all.
@@ -720,24 +720,24 @@ test("decoration holds no text and is hidden from screen readers", async (t) => 
   }
 });
 
-test("the overview at a glance: one sentence in names, one line for each project, and nothing that is a picture, a badge or a count", async (t) => {
+test("the overview at a glance: no summary over it, one row for each project with its picture, and no badge or count", async (t) => {
   const w = await mindful(t, {
     sessions: [live("LA", "/work/alpha", { phase: "waiting", waiting: 1, waitingFor: "Write notes.txt" }), live("LB", "/work/beta", { phase: "working", now: { kind: "command", exact: "npm test" }, turnMs: 12 * 60_000 })],
     past: [pastRow(PAST_GAMMA, "/work/gamma", "one", 0.1), pastRow("eeeeeeee-0000-4000-8000-000000000006", "/work/zeta", "four", 100)],
     lines: { projects: { "/work/gamma": { next: { text: "ask about the third table", at: 1 } }, "/work/alpha": { next: { text: "not now", at: 1 } } }, sessions: {} },
   });
   await w.clock(2500);
-  assert.equal(w.$("ov-title").textContent, "alpha needs an answer. beta is at work. The rest can wait.");
+  assert.equal(w.$("ov-title").textContent, "Projects");
   const seen = (cwd) => w.page.text(w.project(cwd).querySelector(".about"));
   assert.equal(seen("/work/alpha"), "Wants to write notes.txt", "what it wants, before anything else");
   assert.match(seen("/work/beta"), /12 minutes so far$/, "on what, and for how long");
-  assert.equal(seen("/work/gamma"), "Next time: ask about the third table", "a project at rest: the line you left there");
+  assert.match(seen("/work/gamma"), /ago\. Next time: ask about the third table$/, "a project at rest: the line you left there");
   assert.equal(seen("/work/zeta"), "4 days ago", "or when it was last active");
   assert.deepEqual(w.doc.querySelectorAll("li.project").map((li) => li.dataset.cwd), ["/work/alpha", "/work/beta", "/work/gamma", "/work/zeta"], "what waits, what works, then the newest");
-  assert.equal(w.$("projects").querySelectorAll("canvas, img, svg").length, 0, "no picture");
-  // The pictures an earlier version drew, and the choice of one, are gone; what was saved for them is not touched.
-  assert.ok(!fs.existsSync(path.join(THEME, "art.js")));
-  for (const f of fs.readdirSync(THEME).filter((x) => x.endsWith(".js"))) assert.doesNotMatch(fs.readFileSync(path.join(THEME, f), "utf8"), /undivided\.(art|picture|pictures)\b/, `${f} neither reads nor removes them`);
+  const { artFor } = await import(pathToFileURL(path.join(THEME, "art.js")).href);
+  for (const li of w.doc.querySelectorAll("li.project")) assert.equal(li.querySelector(".art").getAttribute("aria-hidden"), "true", "each has its picture, which says nothing to a screen reader");
+  assert.deepEqual(artFor("/work/alpha"), artFor("/work/alpha/"), "it comes from the folder alone");
+  assert.notEqual(artFor("/work/alpha").seed, artFor("/work/beta").seed);
 });
 
 test("a calm request card: its key help waits behind a small Keys disclosure, still in the card", async (t) => {
@@ -767,6 +767,7 @@ test("a calm request card: its key help waits behind a small Keys disclosure, st
 test("light, text size, width and density: kept, set before the first paint, and every choice has its rule in the stylesheet", async () => {
   const { SETTINGS, setChoice, savedChoice } = await import(pathToFileURL(path.join(THEME, "size.js")).href);
   assert.deepEqual(SETTINGS.map((s) => s.name), ["light", "size", "width", "density"]);
+  assert.deepEqual(SETTINGS[0].choices.map((c) => c.label), ["System", "Light", "Dark"], "the theme, in the words other apps have for it");
   const early = fs.readFileSync(path.join(THEME, "face-early.js"), "utf8");
   const css = themeCss();
   for (const s of SETTINGS) {
@@ -1172,8 +1173,8 @@ test("leaving: a page says where the work stands and what you asked, and takes o
   // The session goes on: what is said of it follows the list.
   w.lists.sessions = [live("LA", "/work/alpha", { phase: "waiting", waiting: 1, waitingFor: "Write chart.js" }), live("LB", "/work/beta", { phase: "idle" })];
   await w.clock(2100);
-  assert.equal(left(w), "You have left alpha.", "the large sentence says that it needs an answer");
-  assert.match(w.$("ov-title").textContent, /^alpha needs an answer\./);
+  assert.equal(left(w), "You have left alpha.", "its row says that it needs an answer");
+  assert.match(w.page.text(w.project("/work/alpha")), /Wants to write chart\.js/);
   w.lists.sessions = [live("LA", "/work/alpha", { phase: "finished", turnOk: true }), live("LB", "/work/beta", { phase: "idle" })];
   await w.clock(2100);
   assert.equal(left(w), "You have left alpha. It has finished.");
@@ -1454,7 +1455,7 @@ test("the settings: rows of what each thing is and what it is set to, the keys a
   await w.clock(2500);
   assert.deepEqual(w.$("ov-foot").children.map((n) => n.id || n.className || n.tagName.toLowerCase()), ["settings-title", "settings"]);
   assert.ok(w.$("ov-foot").querySelector(".settings").contains(w.$("ov-keys")) && w.$("ov-foot").querySelector(".settings").contains(w.$("full-ov")), "the keys and the full screen are rows as the rest are");
-  assert.deepEqual(w.$("ov-foot").querySelectorAll(".setname").map((n) => n.textContent), ["Light", "Typeface", "Text size", "Width", "Density", "When a session needs you", "When you leave a project", "After ten minutes away", "Connection for new sessions", "Keys", "This window"]);
+  assert.deepEqual(w.$("ov-foot").querySelectorAll(".setname").map((n) => n.textContent), ["Theme", "Font", "Text size", "Page width", "Spacing", "When a session needs you", "When you leave a project", "After ten minutes away", "Connection for new sessions", "Keyboard shortcuts", "This window"]);
   for (const sel of w.$("ov-foot").querySelectorAll("select")) assert.ok(sel.getAttribute("aria-label"), "each says what it sets");
   for (const f of ["settings.css", "size.css"]) if (cssFiles().includes(f)) assert.doesNotMatch(fs.readFileSync(path.join(THEME, f), "utf8"), /\.(setrow|settings|ov-keys)[^{]*\{[^}]*[^-]order:/);
   w.$("ov-menu").click();

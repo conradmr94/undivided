@@ -7,19 +7,19 @@ import { el } from "../kit/dom.js";
 
 export const SETTINGS = Object.freeze([
   Object.freeze({
-    name: "light", legend: "Light", key: "undivided.light", fallback: "auto",
-    choices: Object.freeze([{ id: "auto", label: "As this computer" }, { id: "dark", label: "Dark" }, { id: "day", label: "Daylight" }]),
+    name: "light", legend: "Theme", key: "undivided.light", fallback: "auto",
+    choices: Object.freeze([{ id: "auto", label: "System" }, { id: "day", label: "Light" }, { id: "dark", label: "Dark" }]),
   }),
   Object.freeze({
     name: "size", legend: "Text size", key: "undivided.size", fallback: "medium",
     choices: Object.freeze([{ id: "small", label: "Small" }, { id: "medium", label: "Medium" }, { id: "large", label: "Large" }, { id: "larger", label: "Larger" }]),
   }),
   Object.freeze({
-    name: "width", legend: "Width", key: "undivided.width", fallback: "medium",
+    name: "width", legend: "Page width", key: "undivided.width", fallback: "medium",
     choices: Object.freeze([{ id: "narrow", label: "Narrow" }, { id: "medium", label: "Medium" }, { id: "wide", label: "Wide" }, { id: "full", label: "Full" }]),
   }),
   Object.freeze({
-    name: "density", legend: "Density", key: "undivided.density", fallback: "comfortable",
+    name: "density", legend: "Spacing", key: "undivided.density", fallback: "comfortable",
     choices: Object.freeze([{ id: "compact", label: "Compact" }, { id: "comfortable", label: "Comfortable" }, { id: "spacious", label: "Spacious" }]),
   }),
 ]);

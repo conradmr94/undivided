@@ -13,7 +13,6 @@ import { startSessionServer } from "../src/session/server.js";
 import { initialState } from "../src/session/state.js";
 import { createStore } from "../web/store.js";
 import { forTheme } from "../web/kit/store.js";
-import { modeLabel } from "../web/kit/format.js";
 import { tempRoot, waitFor } from "./helpers.js";
 
 const KEY = "made-up-key-0123456789";
@@ -377,7 +376,7 @@ test("a mode, a model and an effort set there each get a line; what was set here
   s.there({ effort: "low" });
   await waitFor(() => s.lines().length === 3);
   await s.say("hello");
-  assert.deepEqual(s.lines(), ["Changed from claude.ai: the model is now Opus (fake).", `Changed from claude.ai: it now ${modeLabel("plan")}.`, "Changed from claude.ai: the model now works with low effort."]);
+  assert.deepEqual(s.lines(), ["Changed from claude.ai: the model is now Opus (fake).", "Changed from claude.ai: the permission mode is now Plan.", "Changed from claude.ai: the effort is now Low."]);
 
   // A plan that is approved here changes the mode too, and that was done here.
   await s.act("prompt", { text: "(plan) it" });

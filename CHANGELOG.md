@@ -9,7 +9,8 @@ The first version under this name. It was called cairn before. If you used it th
 ### A new page
 
 - One design for every screen: one thing to read, a line to write on, and small words under it. Dark or daylight; it follows the computer until you choose.
-- The projects page says by name who needs an answer and who is at work, and what each project is doing and for how long.
+- The projects page is a list. Each project has a small picture of its own, and beside its name is what was worked on there last and how it stands.
+- Buttons look like buttons, and those you press often have an icon beside the word. What you said, requests and settings stand on surfaces of their own.
 - Arriving after some hours shows the line you left, what you had asked and how it ended.
 - You can name the one thing you are here to do. It stays in view, and is never sent to the agent.
 - A quiet view for waiting, with one sentence. A bell and a desktop notification, both off until you turn them on, and only for requests that need an answer.
@@ -36,6 +37,11 @@ The first version under this name. It was called cairn before. If you used it th
 - Changed: no session runs in the mode that skips every permission. When your own settings name `bypassPermissions`, the session starts in the mode that asks, and says so.
 - A command in your Claude Code settings that adds headers to requests (`customHeadersHelper`) is not run, because a header made for one gateway could go to another. A session on the Claude login or a cloud says so. A gateway that needs those headers refuses the session.
 - The changes panel no longer runs programs that a repository names through submodules or oddly named filters.
+
+### Settings
+
+- A session's settings have the names Claude Code gives them: **Model**, **Effort** (Low to Max) and **Permission mode** (Manual, Accept edits, Plan, Auto, Don't ask). What the chosen mode means is written under it.
+- The look is set with **Theme** (System, Light, Dark), **Font**, **Text size**, **Page width** and **Spacing**.
 
 ### Added
 

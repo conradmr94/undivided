@@ -1,0 +1,49 @@
+/* The icons: one for each thing that is pressed often, beside its word and never in its place, except where the word is known everywhere (Send, Attach).
+   Each is a mask in the ink of its button, so the page and its scripts know nothing of them, and a screen reader reads the word alone. */
+
+#new-session::before, .conns > .sill > .press:first-child::before, #new-here::before, .proj > .sill > .press::before, .newhere::before,
+#ov-menu:not([aria-expanded="true"])::before,
+#close-day::before,
+.find-mark::before,
+#ov-menu[aria-expanded="true"]::before, .conns .under-do > button:first-child::before, .arrow::before, .pane > .under > .under-do > button[title^="Back"]::before, .fresh .under-do button[title^="Back"]::before,
+#panel-changes::before,
+#panel-files::before, #welcome-begin::before, #new-project::before,
+#panel-terminal::before,
+#panel-tasks::before,
+#tray-toggle::before,
+#quiet::before,
+.request .actions button.allow::before,
+.request .actions button.deny::before, #side-close::before, #tray-close::before, #bar #close::before,
+#send::before,
+#attach::before, .fresh .under-do button[title^="Attach"]::before,
+.fold::before,
+.request .actions .readback::before,
+#bar #rename::before,
+#bar #fork::before,
+#bar #stop::before {
+  content: ""; flex: none; width: 1.15rem; height: 1.15rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+
+#new-session::before, .conns > .sill > .press:first-child::before, #new-here::before, .proj > .sill > .press::before, .newhere::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+#ov-menu:not([aria-expanded="true"])::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5'/%3E%3C/svg%3E"); }
+#close-day::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z'/%3E%3C/svg%3E"); }
+.find-mark::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.2 16.2 21 21'/%3E%3C/svg%3E"); }
+#ov-menu[aria-expanded="true"]::before, .conns .under-do > button:first-child::before, .arrow::before, .pane > .under > .under-do > button[title^="Back"]::before, .fresh .under-do button[title^="Back"]::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E"); }
+#panel-changes::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v8M3 8h8M13 17h8M18 4 6 20'/%3E%3C/svg%3E"); }
+#panel-files::before, #welcome-begin::before, #new-project::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E"); }
+#panel-terminal::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l6 6-6 6M12 18h8'/%3E%3C/svg%3E"); }
+#panel-tasks::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5l1.5 1.5L8 5M4 16.5 5.500 18 8 15M12 7h8M12 17h8'/%3E%3C/svg%3E"); }
+#tray-toggle::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h.01M12 12h.01M19 12h.01'/%3E%3C/svg%3E"); }
+#quiet::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9c3-3 6-3 9 0s6 3 9 0M3 16c3-3 6-3 9 0s6 3 9 0'/%3E%3C/svg%3E"); }
+.request .actions button.allow::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7'/%3E%3C/svg%3E"); }
+.request .actions button.deny::before, #side-close::before, #tray-close::before, #bar #close::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+#send::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E"); }
+#attach::before, .fresh .under-do button[title^="Attach"]::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.500-7.500'/%3E%3C/svg%3E"); }
+.fold::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6h14M5 12h14M5 18h8'/%3E%3C/svg%3E"); }
+.request .actions .readback::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H10l-5 4v-4H4z'/%3E%3C/svg%3E"); }
+#bar #rename::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3C/svg%3E"); }
+#bar #fork::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M7 14c0-5 10-3 10-9'/%3E%3C/svg%3E"); }
+#bar #stop::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10H7z'/%3E%3C/svg%3E"); }
+
+.fold::before { width: 1rem; height: 1rem; align-self: center; }
+@media (forced-colors: active) { #new-session::before, .conns > .sill > .press:first-child::before, #new-here::before, .proj > .sill > .press::before, .newhere::before, #ov-menu:not([aria-expanded="true"])::before, #close-day::before, .find-mark::before, #ov-menu[aria-expanded="true"]::before, .conns .under-do > button:first-child::before, .arrow::before, .pane > .under > .under-do > button[title^="Back"]::before, .fresh .under-do button[title^="Back"]::before, #panel-changes::before, #panel-files::before, #welcome-begin::before, #new-project::before, #panel-terminal::before, #panel-tasks::before, #tray-toggle::before, #quiet::before, .request .actions button.allow::before, .request .actions button.deny::before, #side-close::before, #tray-close::before, #bar #close::before, #send::before, #attach::before, .fresh .under-do button[title^="Attach"]::before, .fold::before, .request .actions .readback::before, #bar #rename::before, #bar #fork::before, #bar #stop::before { background: CanvasText; } }

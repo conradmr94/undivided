@@ -60,14 +60,14 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     }
   });
 
-  await t.test("the first large line is at one height on every screen", async (st) => {
+  await t.test("the first large line is at one height on every screen of a project, and on the pages with the name at the top", async (st) => {
     const { page, go } = await open(st, 1440, 900);
     const tops = {};
     for (const [name, sel] of [["overview", "#ov-title"], ["day", "#moment .say"], ["settings", "#settings-title"], ["request", "#request h2"], ["wait", "#moment .say"]]) {
       await go(name);
       tops[name] = Math.round((await box(page, sel)).top);
     }
-    assert.equal(new Set(Object.values(tops)).size, 1, JSON.stringify(tops));
+    for (const alike of [["day", "request", "wait"], ["overview", "settings"]]) assert.equal(new Set(alike.map((n) => tops[n])).size, 1, JSON.stringify(tops));
   });
 
   await t.test("the terminal's line is at the height of the line you write on", async (st) => {
@@ -119,7 +119,7 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     }
   });
 
-  await t.test("a phone in the largest words: a name in the large sentence stays in the window, and the comma after a choice stands beside its last line", async (st) => {
+  await t.test("a phone in the largest words: a name in the large sentence stays in the window, and each choice of a new session stands beside its name", async (st) => {
     const { page, go } = await open(st, 390, 844, { face: "dyslexia", size: "larger" });
     await page.getByText("lighthouse-api", { exact: true }).first().click();
     await page.waitForSelector("#moment .say .whole");
@@ -130,8 +130,9 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     const normal = await open(st, 390, 844);
     for (const w of [{ page, go }, normal]) {
       await w.go("new");
-      const [choice, comma] = [await box(w.page, "#fresh .does > select"), await box(w.page, "#fresh .does > span")];
-      assert.ok(choice.height > 40 && comma.top > choice.top + choice.height / 2, JSON.stringify([choice, comma]));
+      const rows = await w.page.$$eval("#fresh .choices > label:not([hidden])", (labels) => labels.map((l) => [l.children[0], l.children[1]].map((n) => n.getBoundingClientRect()).map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }))));
+      assert.equal(rows.length, 4);
+      for (const [name, choice] of rows) assert.ok(name.right <= choice.left && name.top < choice.bottom && choice.top < name.bottom && choice.right <= 390, JSON.stringify([name, choice]));
     }
   });
 
@@ -235,7 +236,7 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     assert.deepEqual([await page.locator("#files-tree").isVisible(), await page.locator("#files-back").isVisible()], [true, false], "with room for both, both");
   });
 
-  await t.test("on the overview the project that waits is in sight under the large sentence, in every face and size and with long names", async (st) => {
+  await t.test("on the overview the project that waits is in sight under the title, in every face and size and with long names", async (st) => {
     const { page, go } = await open(st, 390, 844);
     await go("request"); // it waits by now
     const long = { "harbor-map": "customer-notifications-gateway-service", "kiln-log": "infrastructure-provisioning-and-billing-reconciliation" };
@@ -261,12 +262,11 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
             const row = document.querySelector("li.project");
             const end = Math.max(...[...row.querySelector("a.go").children].map((n) => n.getBoundingClientRect().bottom));
             const title = document.getElementById("ov-title");
-            return { stands: row.dataset.stands, under: end - (above.getBoundingClientRect().bottom - parseFloat(getComputedStyle(above).paddingBottom)), scrolled: above.scrollTop, title: title.textContent, big: parseFloat(getComputedStyle(title).fontSize) - parseFloat(getComputedStyle(document.body).fontSize) };
+            return { stands: row.dataset.stands, under: end - (above.getBoundingClientRect().bottom - parseFloat(getComputedStyle(above).paddingBottom)), scrolled: above.scrollTop, big: parseFloat(getComputedStyle(title).fontSize) - parseFloat(getComputedStyle(document.body).fontSize) };
           }, { face, size, width: wide, density });
           const what = `${width}x${height} ${face} ${size} ${wide} ${density}: ${JSON.stringify(seen)}`;
           assert.ok(seen.stands === "waiting" && seen.scrolled === 0 && seen.under <= 1, what);
           assert.ok(seen.big > 0, `and it is still the largest thing there: ${what}`);
-          if (size === "medium" && face === "reading" && !names) assert.match(seen.title, /The rest can wait\.|stopped by an error\./, `where there is room nothing is left out: ${what}`);
         }
       }
     }

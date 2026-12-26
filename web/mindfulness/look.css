@@ -1,0 +1,173 @@
+/* The look, over the frame that the other stylesheets lay out: surfaces, buttons with a shape, and a picture for each project. It is linked after them.
+   Colours are the tokens of style.css. The pictures are art.js's; the icons are icons.css's. */
+
+.art { isolation: isolate; position: relative; display: block; flex: none; overflow: hidden; background: var(--page-raised); }
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.art-grain { mix-blend-mode: soft-light; opacity: 0.2; }
+.art-rock { mix-blend-mode: multiply; }
+#mf-defs { position: absolute; width: 0; height: 0; }
+
+/* ---- the name ---- */
+.brand { position: absolute; z-index: 2; top: 1.35rem; left: var(--x); display: flex; align-items: center; gap: 0.6rem; min-height: 2.5rem; font-weight: var(--w-name); font-size: calc(1.125rem * var(--text)); letter-spacing: -0.01em; }
+.brand svg { width: 1.9rem; height: 1.9rem; }
+.brand-light { fill: var(--page-ink-wait); }
+.brand-line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* ---- buttons ---- */
+.under-do button, .sill > .press, .newhere, .side-head button, .tray button, #ov-foot button, .request .actions button, .request .actions .readback {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; border-radius: 0.7rem; text-decoration: none; transition: background 160ms;
+}
+.under-do { align-items: center; gap: 0.25rem 0.4rem; }
+.under-do .panel-buttons { gap: 0.25rem 0.4rem; }
+.under-do button:hover, .side-head button:hover, .tray button:hover { background: var(--page-raised-hi); color: var(--page-ink); }
+.under-do button[aria-expanded="true"] { background: var(--page-raised-hi); color: var(--page-ink); }
+button.go, .sill > .press { flex: none; background: var(--go-ground); color: var(--go-ink); font-weight: var(--w-name); border-radius: 0.7rem; padding-inline: 1.05rem; }
+.under-do button.go:hover, .sill > .press:hover { background: var(--go-ground); color: var(--go-ink); box-shadow: 0 0 0 3px var(--line-2); }
+.sill > .press { align-self: center; font-size: var(--t-small); padding-block: 0.5rem; margin-block: 0.4rem; }
+
+@media (hover: none) { .newhere { display: none; } }
+@media (max-height: 380px) { .brand { position: static; margin-inline: var(--x); } }
+
+#new-project { background: var(--page-raised-hi); color: var(--page-ink); }
+
+/* ---- places to write: a field with room in it, whose foot stands on the horizon ---- */
+.sill:has(> input:not([hidden]), > textarea)::before, .promptform::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.1rem; border-radius: 1.1rem; background: var(--page-raised-glass); }
+.sill:has(> input:not([hidden]), > textarea)::after, .promptform::after { inset: 0 -1.1rem; height: auto; background: none; border: 1px solid var(--edge); border-radius: 1.1rem; pointer-events: none; }
+.sill:has(> input:not([hidden]), > textarea):has(:focus)::after, .promptform:focus-within::after { background: none; border-color: var(--focus); }
+.sill:has(> .press:only-child)::after { height: 0; }
+.sill, .promptform { z-index: 1; }
+
+/* ---- the overview: a row for each project: its picture, its name, and beside it what was done there and how it stands ---- */
+.overview .ov-col { --column: 54rem; --x: max(var(--side), (100% - var(--column)) / 2); }
+/* what you can do here is at the top, where there is room for it beside the name; in a small window it stays under the line, in reach of a thumb */
+@media (min-width: 44.01rem) and (min-height: 380.02px) { .overview .ov-col > .under > .under-do { position: absolute; z-index: 2; top: 1.35rem; right: var(--x); min-height: 2.5rem; flex-direction: row-reverse; } }
+.overview .above { padding-top: 5.6rem; }
+/* where the page has so little room that its title moves up (fit.js), it takes the place of the name */
+.overview:has(#ov-title:is([data-fit="5"], [data-fit="6"])) .brand { display: none; }
+.overview .above:has(> #ov-title[data-fit="6"]) { padding-top: 0.5rem; }
+.overview:not(:has(#welcome:not([hidden]))) #ov-title { font-size: calc(1.5rem * var(--text)); }
+.overview .projects { margin-top: 0.8rem; }
+.project { border-radius: 1rem; }
+.project a.go { grid-template-columns: 4rem minmax(0, 11rem) minmax(0, 1fr); align-items: center; gap: 0 1.1rem; }
+.project .art { width: 4rem; height: 3.1rem; border-radius: 0.7rem; }
+.project .facts { display: grid; gap: 0.1rem; min-width: 0; }
+.project .work { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--page-ink-said); }
+.project .about, .project[data-stands="waiting"] .about { font-size: var(--t-small); }
+.project .about .mine { font-size: inherit; }
+.project::before { content: ""; position: absolute; inset: 0 -0.75rem; border-radius: 1rem; }
+.project:hover::before { background: var(--line); }
+.project:hover .name, .project a.go:focus .name { text-decoration-color: transparent; }
+.project a.go:focus-visible::after { inset: 0 -0.75rem; box-shadow: 0 0 0 2px var(--focus); border-radius: 1rem; }
+@media (max-width: 44rem) {
+  .newhere { display: none; }
+  .under-do button:not(.go) { padding-inline: 0.6rem; }
+  .under-do { gap: 0.1rem; }
+  .head { grid-template-columns: fit-content(62%) minmax(0, 1fr); }
+  /* what waits elsewhere takes the room of the picture: both names can be read */
+  .head:has(.elsewhere:not([hidden])) { grid-template-columns: fit-content(45%) minmax(0, 1fr); #here-art { display: none; } #to-overview { padding-right: 0; gap: 0.3rem; } .way-back { margin-right: 0; } }
+  /* as narrow as its words, at the right: the second press of a double one on the way back to a request falls beside it */
+  .request .actions .readback { padding-inline: 0; }
+  .request .actions .readback::before { display: none; }
+  .project a.go { grid-template-columns: 3rem minmax(0, 1fr); gap: 0.1rem 0.9rem; }
+  .project .art { grid-row: 1 / 3; width: 3rem; height: 2.6rem; }
+}
+/* a tall narrow window has room for two lines of what was done */
+@media (max-width: 44rem) and (min-height: 600px) { .project .work { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.35; } }
+/* where it stands, seen before it is read */
+.project .about::before { content: none; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 50%; vertical-align: 0.05em; background: currentColor; }
+.project:is([data-stands="working"], [data-stands="waiting"], .news) .about::before { content: ""; }
+.project.news .about { color: var(--page-ink-warn); }
+
+/* ---- a project's own page ---- */
+.proj .above > .art { width: 100%; height: 9rem; border-radius: 1.1rem; margin-bottom: 1.5rem; }
+.proj .above { padding-top: 5rem; }
+.proj-sessions { display: grid; gap: 0.5rem; }
+.proj-sessions li { padding: 0.8rem 1.1rem; background: var(--page-raised); border-radius: 0.9rem; box-shadow: 0 0 0 1px var(--line); }
+.proj-sessions li:hover { background: var(--page-raised-hi); }
+.proj-sessions li:hover .proj-go { text-decoration-color: transparent; }
+
+/* ---- inside a project ---- */
+.head { align-items: center; padding-top: 0.6rem; }
+#to-overview { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.3rem 0.8rem 0.3rem 0.4rem; margin-left: -0.4rem; border-radius: 0.8rem; text-decoration: none; }
+#to-overview:hover { background: var(--page-raised-hi); }
+#here-art { width: 2.3rem; height: 2rem; border-radius: 0.55rem; }
+#to-overview { max-width: calc(100% + 0.4rem); }
+#here-name { overflow: hidden; text-overflow: ellipsis; }
+
+/* what you said is on a surface of its own, at the right, as in any chat; what the agent says is on the page */
+.item.prompt:not(.sub) pre.text.prose { width: fit-content; max-width: 88%; margin-left: auto; padding: 0.7rem 1.15rem; border-radius: 1.2rem 1.2rem 0.35rem 1.2rem; background: var(--page-raised-hi); }
+.item.prompt .actrow, .item.prompt .unnamed { left: auto; right: 0; }
+.fold { display: flex; gap: 0.6rem; align-items: center; text-decoration: none; }
+.folded { display: none !important; }
+.md pre.md-code, .item .body pre.text { padding: 0.9rem 1.1rem; border: 0; border-radius: 0.8rem; background: var(--page-raised); }
+.md :not(pre) > code { padding: 0.1em 0.35em; border-radius: 0.35em; background: var(--page-raised); }
+
+/* a request: the thing itself on a surface, and two answers of one shape and one weight, so neither is leaned on */
+.ask-diff, .ask-command { padding: 0.8rem 1.1rem; border-radius: 0.9rem; background: var(--page-raised-glass); box-shadow: 0 0 0 1px var(--line-2); }
+.ask-diff .drow { margin-inline: -1.1rem; padding-inline: 1.1rem; }
+.request-foot { align-items: center; column-gap: 0.7rem; }
+.request .actions button:not(.readback) { justify-content: center; min-width: 7.5rem; border-radius: 0.8rem; background: var(--page-raised-hi); box-shadow: 0 0 0 1px var(--edge); font-size: var(--t-read); }
+.request .actions button:not(.readback):hover:not(:disabled) { box-shadow: 0 0 0 2px var(--page-ink); }
+
+/* the message box: Send is a round light button */
+#send, #attach { align-self: end; width: 2.35rem; height: 2.35rem; min-height: 0; margin-bottom: 0.45rem; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+#send { background: var(--go-ground); color: var(--go-ink); margin-right: -0.5rem; }
+#attach:hover { background: var(--page-raised-hi); color: var(--page-ink); }
+.promptform { column-gap: 0.7rem; }
+
+/* ---- the panels and More: groups on a surface ---- */
+.side-head h2, .tray-head h2 { font-size: calc(1.1875rem * var(--text)); }
+.tray { gap: 1rem; }
+#tray-parts, .tray > .tray-sec, .tray > .tray-fold { padding: 1rem 1.15rem; border-radius: 1rem; background: var(--page-raised); box-shadow: 0 0 0 1px var(--line); }
+.tray-sec h3, .tray summary { color: var(--page-ink); font-weight: var(--w-name); }
+.tray .tray-sec .row, .tray #bar .line { gap: 0.3rem 0.5rem; }
+.tray .tray-sec .row > button, .tray #bar .line > button { background: var(--page-raised-hi); color: var(--page-ink); }
+#bar select, .conns-field > select { padding: 0.35rem 0.8rem; border: 1px solid var(--edge); border-radius: 0.6rem; }
+#bar .line.controls > label { align-items: center; }
+.find-mark { align-self: center; color: var(--page-ink-quiet); margin-right: -0.6rem; }
+.find-mark::before { display: block; }
+.sill:has(> #filter[hidden]) > .find-mark { display: none; }
+
+/* the words of a row of small buttons stand on the one left edge: the shape of the first reaches out of it */
+.pane > .under > .under-do, .fresh .under-do, .foot > .under > .under-do { margin-left: -0.85rem; }
+
+/* a no with a reason is written in the same field as a message */
+.session[data-no-line] .foot:not(:has(> .promptform:focus-within)) {
+  .ask-no { z-index: 1; }
+  .ask-no::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.1rem; border-radius: 1.1rem; background: var(--page-raised-glass); }
+  .ask-no::after { inset: 0 -1.1rem; height: auto; background: none; border: 1px solid var(--edge); border-radius: 1.1rem; pointer-events: none; }
+  .ask-no:focus-within::after { background: none; border-color: var(--focus); }
+}
+
+/* ---- the settings: rows on one surface ---- */
+.ov-col:has(> .ov-foot:not([hidden])) > .sill::before, .ov-col:has(> .ov-foot:not([hidden])) > .sill::after { display: none; }
+.ov-foot { padding-top: 5.6rem; }
+.ov-foot > .settings { padding: 0.4rem 1.2rem; border-radius: 1rem; background: var(--page-raised); box-shadow: 0 0 0 1px var(--line); }
+.ov-foot .setrow + .setrow { border-top: 1px solid var(--line); }
+.ov-foot .setrow { min-height: 3rem; align-items: center; }
+#ov-foot .setvalue button { padding-inline: 0; }
+.ov-foot > .settings { max-width: 46rem; }
+.elsewhere { align-items: center; }
+
+/* the way back, at the top left: an arrow drawn like the other icons, in place of the sign */
+.arrow { display: inline-flex; font-size: 0; }
+.arrow::before { font-size: var(--t-small); }
+.way-back { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0; }
+.top-back { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: -0.4rem; padding: 0.35rem 0.8rem 0.35rem 0.4rem; border-radius: 0.8rem; text-decoration: none; }
+.top-back:hover { background: var(--page-raised-hi); }
+
+/* ---- the connections, and the end of the day ---- */
+.conns-list, .day-list { display: grid; gap: 0.6rem; }
+.conns-list > li, .day-list li { padding: 0.9rem 1.15rem; border-radius: 1rem; background: var(--page-raised); box-shadow: 0 0 0 1px var(--line); }
+.conns-list button { display: inline-flex; align-items: center; padding: 0.35rem 0.85rem; border-radius: 0.7rem; background: var(--page-raised-hi); color: var(--page-ink); text-decoration: none; }
+.conns-field > input, .day-list input { padding: 0.45rem 0.8rem; border: 1px solid var(--edge); border-radius: 0.6rem; }
+.conns-field > input:focus-visible, .day-list input:focus { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.day-list li { grid-template-columns: 4rem minmax(0, 9rem) minmax(0, 1fr); gap: 0.35rem 1.1rem; align-items: center; }
+.day-list .art { grid-row: 1 / 3; width: 4rem; height: 3.1rem; border-radius: 0.7rem; }
+.day-list input { grid-column: 2 / -1; }
+@media (max-width: 44rem) { .day-list li { grid-template-columns: 3rem minmax(0, 1fr); } .day-list .art { grid-row: 1 / 3; width: 3rem; height: 2.6rem; } .day-list input { grid-column: 1 / -1; } }
+
+/* ---- a new session: the project it is for, by its picture, over the question ---- */
+.fresh .above > .art { width: 6.5rem; height: 5rem; border-radius: 1rem; margin-top: auto; margin-bottom: 1.2rem; }
+.fresh .above > .art:not([hidden]) + .say { margin-top: 0; }
+@media (max-height: 700px) { .fresh .above > .art { display: none; } .fresh .above > .art + .say { margin-top: auto !important; } }

@@ -130,36 +130,14 @@ export function namesOf(names, most = 2) {
   return `${names.slice(0, most).join(", ")} and ${rest === 1 ? "one other" : `${rest} others`}`;
 }
 
-const COUNT = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-
 /**
- * The overview's one large sentence, in names, two at most, as the sentences it is made of. What waits always comes first, and is never left out.
- * @param {{ waiting: string[], working: string[], others: number, behind?: string[], failed?: string[] }} all names of projects, and how many projects are
- *   neither. `behind`: no turn runs there, and a background task still does; `failed`: an error stopped it, and you have not been there since
+ * What was worked on in a project, by the name of its session: the one that is spoken of (what waits, else what works), or the last one. "" when it has none.
  */
-export function headline({ waiting, working, others, behind = [], failed = [] }) {
-  const broke = failed.length ? `${namesOf(failed)} ${failed.length === 1 ? "was" : "were"} stopped by an error.` : "";
-  const out = [];
-  if (waiting.length) out.push(`${namesOf(waiting)} ${waiting.length === 1 ? "needs" : "need"} an answer.`);
-  if (working.length) {
-    const room = Math.max(0, 2 - waiting.length);
-    const who = room > 0 ? namesOf(working, room) : `${COUNT[working.length] ?? working.length} ${working.length === 1 ? "other" : "others"}`;
-    out.push(`${who} ${working.length === 1 ? "is" : "are"} at work.`);
-  }
-  if (!out.length) {
-    if (behind.length) return [`${namesOf(behind)} still ${behind.length === 1 ? "has" : "have"} a background task running.`, broke || "Nothing needs you."];
-    return broke ? ["Nothing is running.", broke] : ["Nothing is running, and nothing needs you."];
-  }
-  if (broke) out.push(broke);
-  else if (others > 0) out.push("The rest can wait.");
-  return out;
-}
-
-/** What the large sentence begins with, without the names, for where they leave no room for the list that has them. null when nothing waits or works. */
-export function headlineShort({ waiting, working }) {
-  const say = (n, one, more) => `${COUNT[n] ?? n} ${n === 1 ? `project ${one}` : `projects ${more}`}.`;
-  if (waiting.length) return say(waiting.length, "needs an answer", "need an answer");
-  return working.length ? say(working.length, "is at work", "are at work") : null;
+export function workOf(project) {
+  const stands = projectStands(project.sessions);
+  const row = project.sessions.find((r) => r.live && !r.ended && r.stands === stands) ?? targetOf(project);
+  const title = row?.title ?? "";
+  return title === "(no title)" ? "" : displayName(oneLine(title, 140));
 }
 
 const TREE = /^(.+?)[\\/](?:\.claude[\\/]worktrees|\.worktrees)[\\/][^\\/]+(?:[\\/].*)?$/;

@@ -213,16 +213,7 @@ test("a request as it is drawn: Allow and Deny alike, the rule that stops the as
   assert.equal(below.node.hidden, false);
 });
 
-test("the overview's sentences: names, two at most, and what waits is never left out", () => {
-  const h = (waiting, working, others) => words.headline({ waiting, working, others }).join(" ");
-  assert.equal(h([], [], 4), "Nothing is running, and nothing needs you.");
-  assert.equal(h(["a"], [], 0), "a needs an answer.");
-  assert.equal(h(["a"], ["b"], 2), "a needs an answer. b is at work. The rest can wait.");
-  assert.equal(h(["a"], ["b", "c", "d"], 0), "a needs an answer. b and 2 others are at work.");
-  assert.equal(h(["a", "b"], ["c"], 0), "a and b need an answer. One other is at work.");
-  assert.equal(h(["a", "b", "c"], ["d", "e"], 1), "a, b and one other need an answer. Two others are at work. The rest can wait.");
-  assert.equal(h([], ["a", "b"], 0), "a and b are at work.");
-
+test("what a row of the overview says: what waits is never left out", () => {
   const now = Date.UTC(2026, 10, 30, 12);
   const row = (extra) => ({ live: true, liveId: "L", ended: false, updatedAt: now - 3600_000, stands: "finished", ...extra });
   const of = (sessions, live = {}) => words.projectWords({ cwd: "/w/a", name: "a", sessions }, new Map([["L", live]]), now);

@@ -8,6 +8,7 @@ import { standsOf } from "../kit/stands.js";
 import { createBelow } from "./below.js";
 import { capital, hrefOf } from "./words.js";
 import { backAtTop, plainClick } from "./common.js";
+import { frameArt } from "./art.js";
 
 const OPEN = { waiting: "Needs an answer", working: "At work", finished: "Finished", stopped: "Stopped", failed: "Stopped by an error", new: "Open, nothing asked yet" };
 
@@ -30,7 +31,8 @@ export function createProjectPane(document, actions) {
   const next = el("p", { class: "proj-next" });
   const fresh = el("button", { type: "button", class: "press", text: "New session" });
   const list = el("ul", { class: "proj-sessions" });
-  const above = el("div", { class: "above" }, title, next, list);
+  const art = el("span", { class: "art", "aria-hidden": "true" });
+  const above = el("div", { class: "above" }, art, title, next, list);
   const below = createBelow(above, () => [...list.querySelectorAll("a")].at(-1)?.focus({ preventScroll: true }));
   const node = el("section", { id: "projpane", class: "pane proj", hidden: true, "aria-labelledby": "proj-title" },
     backAtTop("Projects", "Back to the projects (Esc)", () => actions.close()), above, el("div", { class: "sill" }, fresh, below.node),
@@ -41,6 +43,7 @@ export function createProjectPane(document, actions) {
   fresh.addEventListener("click", () => shown?.cwd && actions.fresh(shown.cwd));
 
   function render(project, now = Date.now()) {
+    frameArt(document, art, project.cwd, { on: node });
     shown = project;
     title.textContent = displayName(project.name);
     where.textContent = displayName(project.cwd ?? "No folder recorded");

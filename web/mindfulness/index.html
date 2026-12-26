@@ -30,6 +30,8 @@
 <link rel="stylesheet" href="/web/mindfulness/again.css">
 <link rel="stylesheet" href="/web/mindfulness/leave.css">
 <link rel="stylesheet" href="/web/mindfulness/day.css">
+<link rel="stylesheet" href="/web/mindfulness/look.css">
+<link rel="stylesheet" href="/web/mindfulness/icons.css">
 <script type="module" src="/web/mindfulness/main.js"></script>
 </head>
 <body data-screen="overview">
@@ -45,15 +47,17 @@
 
 <main id="overview" class="screen overview is-current" aria-labelledby="ov-title">
   <div id="ov-col" class="ov-col">
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="brand-light" d="M8 20a8 8 0 0 1 16 0z"/><path class="brand-line" d="M2 20h28M7 25h18"/></svg>Undivided</p>
     <div class="above">
       <h1 id="ov-title" class="say"></h1>
-      <p id="ov-left" class="ov-left"></p>
+      <p id="ov-left" class="sr"></p>
       <p id="ov-status" class="ov-status" role="status"></p>
       <div id="projects" class="projects"></div>
       <p class="ov-more"><button id="more-projects" type="button" hidden></button> <button id="aside-projects" type="button" aria-pressed="false" hidden></button></p>
     </div>
     <div class="sill">
       <label for="filter" class="sr">Find a project</label>
+      <span class="find-mark" aria-hidden="true"></span>
       <input id="filter" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a project">
       <button id="welcome-begin" type="button" class="press" hidden>Choose a folder</button>
     </div>
@@ -91,7 +95,7 @@
 
 <div id="session-screen" class="screen session" role="main" aria-label="The project you are in">
   <header class="head">
-    <h1 class="here"><button id="to-overview" type="button" aria-keyshortcuts="S"><span class="way-back"><span aria-hidden="true">←</span> <span class="way-word">Projects</span></span> <span id="here-name"></span></button></h1>
+    <h1 class="here"><button id="to-overview" type="button" aria-keyshortcuts="S"><span class="way-back"><span class="arrow" aria-hidden="true">←</span> <span class="way-word">Projects</span></span> <span id="here-art" class="art" aria-hidden="true"></span><span id="here-name"></span></button></h1>
     <input id="here-one" class="here-one mine" type="text" dir="auto" autocomplete="off" placeholder="The one thing you are here to do" aria-label="The one thing you are here to do. Only you see it.">
     <p id="here-title" class="sr" dir="auto"></p>
     <div id="elsewhere-zone" class="elsewhere-zone">
@@ -122,7 +126,7 @@
 
   <aside id="tray" class="tray" aria-labelledby="tray-head" hidden>
     <div class="tray-head">
-      <h2 id="tray-head" tabindex="-1">This session</h2>
+      <h2 id="tray-head" tabindex="-1">Session settings</h2>
       <button id="tray-close" type="button" aria-label="Close these controls (Esc)">Close</button>
     </div>
     <div id="tray-panels" class="tray-panels"></div>
@@ -143,7 +147,7 @@
       </div>
     </details>
     <details id="tray-keys" class="tray-fold">
-      <summary>Keys</summary>
+      <summary>Keyboard shortcuts</summary>
       <dl class="keylist">
         <div><dt><kbd>Enter</kbd></dt><dd>Send</dd></div>
         <div><dt><kbd>Shift</kbd>+<kbd>Enter</kbd></dt><dd>New line</dd></div>
@@ -174,7 +178,7 @@
           <button id="panel-terminal" type="button" class="panel-btn" data-panel="terminal" aria-controls="side" aria-expanded="false" aria-keyshortcuts="X" title="Run a command in this folder (x)">Terminal <span id="panel-terminal-on" class="panel-count"></span></button>
           <button id="panel-tasks" type="button" class="panel-btn" data-panel="tasks" aria-controls="side" aria-expanded="false" aria-keyshortcuts="A" title="Tasks and context (a)">Tasks <span id="panel-tasks-count" class="panel-count"></span></button>
         </div>
-        <button id="tray-toggle" type="button" aria-controls="tray" aria-expanded="false" aria-keyshortcuts="C" title="Mode, model, rename, fork, this project's sessions, and closing (c)">More</button>
+        <button id="tray-toggle" type="button" aria-controls="tray" aria-expanded="false" aria-keyshortcuts="C" title="Session settings: model, effort, permission mode, rename, fork, this project's sessions, and closing (c)">More</button>
         <button id="on-claude-ai" type="button" aria-label="On claude.ai. Show the link and disconnect" hidden>On claude.ai</button>
         <button id="quiet" type="button" aria-keyshortcuts="W" title="One sentence and the light, until it needs you or is done (w, or Ctrl+, from the message box)" hidden>Wait quietly</button>
       </div>

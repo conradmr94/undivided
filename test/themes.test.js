@@ -191,7 +191,7 @@ test("a theme reaches only the store and the kit", () => {
         }
         assert.doesNotMatch(strip(src), /<script(?![^>]*\bsrc=)[^>]*>\s*\S/i, `${rel} has an inline script`);
       }
-      if (file.endsWith(".css")) assert.ok(!/https?:\/\/|@import|url\(\s*["']?(?!data:)/i.test(src), `${rel} loads nothing remote or imported`);
+      if (file.endsWith(".css")) assert.ok(!/https?:\/\/|@import|url\(\s*["']?(?!data:)/i.test(src.replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, "")), `${rel} loads nothing remote or imported`);
     }
   }
   // The kit's entry is the one place a theme gets the store from, and it hands on the theme's store: never the store.

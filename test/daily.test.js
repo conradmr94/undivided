@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mindful, live, request, item, stateOf, pastRow, T0, HOUR, PAST_GAMMA } from "./mindful-page.js";
-import { headline, projectWords } from "../web/mindfulness/words.js";
+import { projectWords } from "../web/mindfulness/words.js";
 import { projectStands, runningBehind, standsWords } from "../web/kit/stands.js";
 import { stepFate, stepLine } from "../web/kit/plain.js";
 
@@ -344,7 +344,6 @@ test("a background task that still runs is said wherever nothing else does", asy
   await w.press("S", { ctrlKey: true, shiftKey: true });
   w.lists.sessions = [live("LA", "/work/alpha", { phase: "finished", turnOk: true, turnEnd: "ok", background: 1 })];
   await w.clock(3000);
-  assert.equal(text(w, "ov-title"), "alpha still has a background task running. Nothing needs you.");
   assert.match(w.page.text(w.project("/work/alpha")), /One background task is still running/);
   w.$("close-day").click();
   assert.match(text(w, "moment"), /It has finished\. One background task is still running\./);
@@ -354,23 +353,20 @@ test("a background task that still runs is said wherever nothing else does", asy
   assert.doesNotMatch(text(w, "moment"), /Nothing is running/);
 });
 
-test("the overview says what an error stopped since you were last there, in place of saying that the rest can wait", () => {
-  assert.deepEqual(headline({ waiting: ["a"], working: [], others: 3, failed: ["kiln-log"] }), ["a needs an answer.", "kiln-log was stopped by an error."]);
-  assert.deepEqual(headline({ waiting: [], working: [], others: 3, failed: ["kiln-log"] }), ["Nothing is running.", "kiln-log was stopped by an error."]);
-  assert.deepEqual(headline({ waiting: [], working: ["a"], others: 1 }), ["a is at work.", "The rest can wait."]);
+test("a project that an error stopped says so, and one with nothing in it is old", () => {
   assert.equal(projectStands([{ stands: "failed" }]), "failed");
   assert.equal(projectWords({ cwd: "/a", name: "a", sessions: [] }, new Map()).old, true);
 });
 
-test("and only until you have been there", async (t) => {
+test("an error is marked in the row only until you have been there", async (t) => {
   const failed = live("LK", "/work/kiln-log", { phase: "failed", turnOk: false, turnEnd: "failed", turnEndedAt: iso(T0 - HOUR) });
   const w = await mindful(t, { sessions: [failed] });
   await w.clock(3000);
-  assert.match(text(w, "ov-title"), /kiln-log was stopped by an error\.$/);
+  assert.match(w.page.text(w.project("/work/kiln-log")), /Stopped by an error/);
   assert.ok(w.project("/work/kiln-log").classList.contains("news"));
   const seen = await mindful(t, { sessions: [failed], lines: { projects: { "/work/kiln-log": { lastHere: T0 - 1000 } }, sessions: {} } });
   await seen.clock(3000);
-  assert.equal(text(seen, "ov-title"), "Nothing is running, and nothing needs you.");
+  assert.ok(!seen.project("/work/kiln-log").classList.contains("news"));
 });
 
 // ---- steps ------------------------------------------------------------------------------------------------------------------------------
