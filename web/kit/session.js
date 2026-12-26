@@ -9,7 +9,7 @@
 // Everything shown is built with createElement and textContent. Session text (a reply, a command, a file's
 // content) is never given to the browser as HTML. Long text is capped, with a button to show more, so a
 // huge result cannot freeze the page.
-import { modeLabel, effortLabel, count, toText, inputParts, firstLine, oneLine, selectOptions, modelName, resolveModelId } from "./format.js";
+import { modeLabel, modeHint, effortLabel, count, toText, inputParts, firstLine, oneLine, selectOptions, modelName, resolveModelId } from "./format.js";
 import { turnActive, phaseWords } from "./phase.js";
 import { resumeCheck } from "./portfolio.js";
 import { promptState, screenKey } from "./screen.js";
@@ -183,7 +183,7 @@ export function createSessionView(parts, actions, options = {}) {
   const nodes = {
     error: $("error"), errorText: $("error-text"),
     phase: $("phase"), now: $("now"), conn: $("conn"), where: $("where"),
-    mode: $("mode"), model: $("model"), effort: $("effort"), stop: $("stop"),
+    mode: $("mode"), modeHint: $("mode-hint"), model: $("model"), effort: $("effort"), stop: $("stop"),
     log: $("log"), empty: $("empty"), items: $("items"), jump: $("jump"),
     liveThinking: $("live-thinking"), liveText: $("live-text"),
     queue: $("queue"), queueList: $("queue-list"), request: $("request"), requestHint: $("request-hint"),
@@ -542,6 +542,7 @@ export function createSessionView(parts, actions, options = {}) {
     // said to be unknown, never guessed.
     const modeOptions = selectOptions(modes, state.mode, { label: modeLabel, unknown: NOT_KNOWN });
     fillSelect(nodes.mode, modeOptions, state.mode ?? "", !caps || meta.connection !== "live");
+    setTextIfChanged(nodes.modeHint, modeHint(state.mode));
 
     // The model by its name: a full id such as "claude-haiku-5-5" is the list's "haiku"; one the list does not know stays as it is.
     const modelId = resolveModelId(state.model, models) ?? state.model;
@@ -552,7 +553,7 @@ export function createSessionView(parts, actions, options = {}) {
 
     const efforts = models.find((m) => m.id === modelId)?.efforts ?? [];
     const effortOptions = efforts.map((e) => ({ value: e, label: effortLabel(e) }));
-    if (!state.effort) effortOptions.unshift({ value: "", label: "its usual effort", disabled: true });
+    if (!state.effort) effortOptions.unshift({ value: "", label: "Default", disabled: true });
     else if (!efforts.includes(state.effort)) effortOptions.unshift({ value: state.effort, label: `${effortLabel(state.effort)} (current)`, disabled: true });
     fillSelect(nodes.effort, effortOptions, state.effort ?? "", !efforts.length || meta.connection !== "live");
 

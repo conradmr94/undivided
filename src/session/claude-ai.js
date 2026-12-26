@@ -150,7 +150,7 @@ export function createClaudeAi({ session, cwd, models = async () => [], state, s
       else {
         const model = now.model !== before.model ? now.model : null;
         const effort = now.effort !== before.effort ? now.effort : null;
-        const what = model ? `the model is now ${words.modelName(model, known)}` : effort ? `the model now works with ${words.effortLabel(effort)}` : moved || now.mode !== before.mode ? `it now ${words.modeLabel(now.mode)}` : null;
+        const what = model ? `the model is now ${words.modelName(model, known)}` : effort ? `the effort is now ${words.effortLabel(effort)}` : moved || now.mode !== before.mode ? `the permission mode is now ${words.modeLabel(now.mode)}` : null;
         moved = false;
         if (what) say("notice", { message: `Changed from claude.ai: ${what}.` });
       }

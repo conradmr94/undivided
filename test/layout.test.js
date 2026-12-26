@@ -119,7 +119,7 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     }
   });
 
-  await t.test("a phone in the largest words: a name in the large sentence stays in the window, and the comma after a choice stands beside its last line", async (st) => {
+  await t.test("a phone in the largest words: a name in the large sentence stays in the window, and each choice of a new session stands beside its name", async (st) => {
     const { page, go } = await open(st, 390, 844, { face: "dyslexia", size: "larger" });
     await page.getByText("lighthouse-api", { exact: true }).first().click();
     await page.waitForSelector("#moment .say .whole");
@@ -130,8 +130,9 @@ test("laid out by a browser", { skip, timeout: 480_000 }, async (t) => {
     const normal = await open(st, 390, 844);
     for (const w of [{ page, go }, normal]) {
       await w.go("new");
-      const [choice, comma] = [await box(w.page, "#fresh .does > select"), await box(w.page, "#fresh .does > span")];
-      assert.ok(choice.height > 40 && comma.top > choice.top + choice.height / 2, JSON.stringify([choice, comma]));
+      const rows = await w.page.$$eval("#fresh .choices > label:not([hidden])", (labels) => labels.map((l) => [l.children[0], l.children[1]].map((n) => n.getBoundingClientRect()).map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }))));
+      assert.equal(rows.length, 4);
+      for (const [name, choice] of rows) assert.ok(name.right <= choice.left && name.top < choice.bottom && choice.top < name.bottom && choice.right <= 390, JSON.stringify([name, choice]));
     }
   });
 

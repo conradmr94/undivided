@@ -3,19 +3,24 @@
 // A session's phase in words (turnActive, phaseWords, summaryWords) is the kit's (web/kit/phase.js), so every theme says the same.
 export { turnActive, phaseWords, summaryWords } from "./phase.js";
 
-/** The modes, by what each means for you, so that a choice reads as the end of a sentence that starts with "It". */
-const MODE_WORDS = {
-  default: "asks before it changes or runs anything new",
-  acceptEdits: "changes files without asking",
-  plan: "only makes a plan",
-  auto: "decides for itself when to ask",
-  dontAsk: "never asks, and does only what is already allowed",
-  bypassPermissions: "never asks",
+/** The permission modes: the names Claude Code's own apps give them, and what each means for you. */
+const MODES = {
+  default: ["Manual", "The agent asks before it changes files or runs anything new."],
+  acceptEdits: ["Accept edits", "The agent changes files without asking, and still asks before most commands."],
+  plan: ["Plan", "The agent proposes a plan, and changes nothing until you approve it."],
+  auto: ["Auto", "The agent rarely asks. Claude Code checks riskier actions before they run."],
+  dontAsk: ["Don't ask", "The agent never asks. What is not already allowed is refused."],
+  bypassPermissions: ["Bypass permissions", "The agent does everything without asking."],
 };
-/** A mode in words, the same everywhere; one that is not known here is its own name. */
-export const modeLabel = (mode) => (Object.hasOwn(MODE_WORDS, mode) ? MODE_WORDS[mode] : String(mode));
+/** A mode's name, the same everywhere; one that is not known here is its own name. */
+export const modeLabel = (mode) => (Object.hasOwn(MODES, mode) ? MODES[mode][0] : String(mode));
+/** What a mode means for you, in a sentence or two; "" for one that is not known here, or not known yet. */
+export const modeHint = (mode) => (Object.hasOwn(MODES, mode) ? MODES[mode][1] : "");
 
-export const effortLabel = (effort) => (effort === "xhigh" ? "extra high effort" : `${effort} effort`);
+const EFFORTS = { low: "Low", medium: "Medium", high: "High", xhigh: "Extra high", max: "Max" };
+/** An effort's name, as Claude's apps have it; one that is not known here is its own name. */
+export const effortLabel = (effort) => (Object.hasOwn(EFFORTS, effort) ? EFFORTS[effort] : String(effort));
+export const EFFORT_HINT = "Higher effort is more thorough. It also takes longer and uses more tokens.";
 
 /** Whole numbers with a thousands separator, for "N more characters". */
 export const count = (n) => Number(n).toLocaleString("en-US");

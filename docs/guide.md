@@ -48,7 +48,7 @@ What to expect on the new computer:
 - **Sessions are that computer's own.** Undivided lists the Claude Code sessions stored under `~/.claude/projects/` on the machine it runs on, for whoever is signed in there. Sessions do not travel between computers or accounts by themselves, so the list starts with whatever Claude Code has already done on that machine.
 - **It uses the Claude Code login until you choose something else.** A key in your shell is never used by accident: Undivided says that it is there, and uses it only when you add it. See [Connections](#connections).
 - **Claude Code's own setup applies.** Settings, hooks, MCP servers and skills come from that computer's `~/.claude` and from each project, as they do in the terminal. A project that brings programs of its own is [asked about once](#a-projects-own-programs).
-- **The settings are kept per browser.** Light or dark, the typeface, text size, width, spacing, the bell and the pauses are remembered in the browser, so they are chosen again on a new machine. The lines you write for yourself are kept on the computer Undivided runs on.
+- **The settings are kept per browser.** The theme, the font, text size, page width, spacing, the bell and the pauses are remembered in the browser, so they are chosen again on a new machine. The lines you write for yourself are kept on the computer Undivided runs on.
 - **It stays on that computer by default.** Undivided listens on 127.0.0.1 only. To open it from another device, see [Using Undivided from another device](#using-undivided-from-another-device). A session goes to claude.ai only if you [connect it](#continue-on-claudeai-beta).
 
 ### The first time
@@ -94,7 +94,7 @@ The first line says what matters now, by name: who needs an answer, who is at wo
 
 Type to find a project. Enter opens the only match, or the one that waits on you. A project with several sessions shows the list of them first, unless one of them needs an answer.
 
-**New session** asks what you want to do, and in which folder: one of your projects, an empty folder, or another one. Under your answer is one sentence with the other choices in it: how it asks before it acts, the model, the effort, and the connection. Each can be changed there.
+**New session** asks what you want to do, and in which folder: one of your projects, an empty folder, or another one. Under your answer are the other choices: the model, the effort, the permission mode, and what the session runs on. They have the names Claude Code gives them; [Session settings](#session-settings) says what each does.
 
 ### Arriving
 
@@ -113,9 +113,27 @@ You can name the one thing you are here to do. It stays in the header. It belong
 - **Terminal** runs one command at a time in the folder, as you. The agent does not see it. It is not a full terminal: a program that waits for keys will not get any.
 - **Tasks** lists the subagents and what else runs in the background. The agent's task list, how full its context is and the plan's limits are there too, once Claude Code has reported them. **Compact** has Claude Code summarise the conversation to free up context. **Clear** starts a new conversation in the same session, and the agent no longer has the old one. Both ask you once more, and both wait until no turn is running.
 
-**More** holds the rest: the mode, the model and the effort, what the session runs on, this project's other sessions, the look, and the keys. **Rename** gives the session a name. **Fork** makes a new session from this one and keeps this one. **Close session** ends it, and you can resume it later.
+**More** opens the [session settings](#session-settings): the model, the effort and the permission mode, what the session runs on, this project's other sessions, the appearance, and the keyboard shortcuts. **Rename** gives the session a name. **Fork** makes a new session from this one and keeps this one. **Close session** ends it, and you can resume it later.
 
 Under each of your messages are two more. **Fork before this prompt** makes a new session from what came before it. **Rewind to before this prompt** can put back the files the agent changed with its own tools, take the conversation back into a new session, or do both. It waits until no turn is running, and shows what would change before it does anything. It does not undo what shell commands did, and edits you made to those files since then are lost too.
+
+### Session settings
+
+You choose these when you start a session, and can change them later in **More**. They are Claude Code's own settings, under its own names.
+
+- **Model**: which model does the work.
+- **Effort**: how much the model thinks before it acts, from **Low** to **Max**. Higher effort is more thorough. It also takes longer and uses more tokens. Not every model offers a choice.
+- **Permission mode**: what the agent may do without asking you. What the chosen mode means is written under it.
+
+| Permission mode | What it means |
+| --- | --- |
+| **Manual** | The agent asks before it changes files or runs anything new. |
+| **Accept edits** | The agent changes files without asking, and still asks before most commands. |
+| **Plan** | The agent proposes a plan, and changes nothing until you approve it. |
+| **Auto** | The agent rarely asks. Claude Code checks riskier actions before they run. |
+| **Don't ask** | The agent never asks. What is not already allowed is refused. |
+
+Claude Code's **Bypass permissions** is not offered here.
 
 ### A project's own programs
 
@@ -151,7 +169,7 @@ A question or a plan has no letter keys: you answer it with its own controls.
 
 What is asked about is Claude Code's to decide, by the mode and by your own rules. Two things may surprise you:
 
-- A command that only reads can be asked about when it has a variable, a comment or a second line in it. `ls` runs, and `echo $HOME` is asked about. In the mode that never asks, such a command is refused. A rule of yours in Claude Code's settings that allows it still counts.
+- A command that only reads can be asked about when it has a variable, a comment or a second line in it. `ls` runs, and `echo $HOME` is asked about. In the **Don't ask** mode, such a command is refused. A rule of yours in Claude Code's settings that allows it still counts.
 - While file edits are accepted, `mkdir`, `cp` and `rm` inside the folder run without asking, and `mv` does not. Its request has a choice that allows moving and renaming in this session's folders for the rest of the session.
 
 ### Leaving
@@ -174,7 +192,7 @@ What you are here to do, and what you leave for next time, are kept in `~/.undiv
 
 ### Settings
 
-Dark or daylight (it follows the computer until you choose), typeface, text size, line width and spacing, the bell, the page at leaving and the one after ten minutes away, and what new sessions run on. They are behind **Settings** on the page of projects. The look is also in **More**, inside a project. With "reduce motion" set on your computer, nothing on the page moves.
+The theme (**System** follows the computer; or **Light** or **Dark**), font, text size, page width and spacing, the bell, the page at leaving and the one after ten minutes away, and what new sessions run on. They are behind **Settings** on the page of projects. These first five are also in **More**, under **Appearance**, inside a project. With "reduce motion" set on your computer, nothing on the page moves.
 
 ![A session in daylight: dark words on a warm, pale ground, with the conversation, the line for a message, and what the agent is doing under it. The session and the agent in the picture are made up.](images/daylight.png)
 
@@ -251,7 +269,7 @@ A connection is what a session runs on: whose credential is used, and which addr
 
 ### Adding and choosing
 
-On the page of projects: open **Settings** and press the button beside **Connection for new sessions**, which has the name of the one in use. In the new-session window, press that name in the sentence and choose **another connection**. In a terminal:
+On the page of projects: open **Settings** and press the button beside **Connection for new sessions**, which has the name of the one in use. In the new-session window, press the name beside **Runs on** and choose **Another connection**. In a terminal:
 
 ```bash
 undivided connect
@@ -325,7 +343,7 @@ An API key, OpenRouter, a gateway and the clouds are billed by use, by whoever r
 
 ### Models
 
-The list of models follows the connection. To use one that is not listed, choose **another model** in the sentence of the new-session window, and type its id. Claude Code does not support models other than Claude through a gateway: they may fail or behave oddly.
+The list of models follows the connection. To use one that is not listed, choose **Another model** beside **Model** in the new-session window, and type its id. Claude Code does not support models other than Claude through a gateway: they may fail or behave oddly.
 
 ## Using Undivided from another device
 

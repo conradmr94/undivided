@@ -106,14 +106,19 @@ test("there is more below: said while something is out of sight, gone with the l
   assert.deepEqual([top, node.hidden, ended], [300, true, 1]);
 });
 
-test("a new session: the sentence is whole when the connections cannot be read, and what is to know of a choice stands before the box", async (t) => {
+test("a new session: the choices stand under their usual names, nothing is said of the connections when they cannot be read, and what is to know of a choice stands before the box", async (t) => {
   const w = await mindful(t, { sessions: [live("LA", "/work/alpha")] }); // a server with no such route
   await w.clock(2500);
   w.$("new-session").click();
   await settle();
-  const on = w.$("fresh-runs").closest(".whole");
+  const on = w.$("fresh-runs").parentNode;
   assert.equal(on.hidden, true, "it does not say on what: nobody knows");
-  assert.match(on.parentNode.querySelector(".whole").textContent, /\.$/, "and it ends before that");
+  assert.deepEqual(on.parentNode.children.map((label) => label.querySelector("span").textContent), ["Model", "Effort", "Permission mode", "Runs on"]);
+  const mode = w.$("fresh-mode");
+  assert.equal(mode.children.find((o) => o.value === "acceptEdits").textContent, "Accept edits");
+  mode.value = "acceptEdits";
+  mode.dispatchEvent({ type: "change", bubbles: true });
+  assert.match(text(w, "fresh-mode-say"), /changes files without asking/, "and what the chosen mode means is said under them");
   assert.ok(text(w, "fresh-runs-say"), "why is said");
   for (const id of ["fresh-runs-say", "fresh-runs-need", "fresh-model-id"]) assert.ok(w.$("fresh").querySelector(".above").contains(w.$(id)), `${id}: read before what is written, and never under the line`);
 });

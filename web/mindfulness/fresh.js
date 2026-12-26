@@ -1,4 +1,4 @@
-// Mindfulness's new-session page: a session before it exists. One question, the line to answer it on, and one sentence of choices under that. It opens in
+// Mindfulness's new-session page: a session before it exists. One question, the line to answer it on, and the choices for it under that. It opens in
 // one of two ways. "New session": the project is a word in the question, picked from a list of yours (or an empty folder, or another folder). "New
 // project": a folder is browsed to (or typed), and its first session begins there. Nothing is started until Begin: then the session is made with what
 // was chosen, the first message (if any) is sent to it, and the page goes into it. The message box is the kit's own (composer-ui.js), as in a session:
@@ -19,7 +19,7 @@
 //
 // Everything is built with createElement and textContent.
 import { el, put } from "../kit/dom.js";
-import { modeLabel, modelName, effortLabel } from "../kit/format.js";
+import { modeLabel, modeHint, modelName, effortLabel, EFFORT_HINT } from "../kit/format.js";
 import { displayName, setTextIfChanged } from "../kit/composer.js";
 import { folderInside, folderSteps, isWholePath } from "../kit/portfolio.js";
 import { createComposer } from "../kit/composer-ui.js";
@@ -61,7 +61,7 @@ export function createFresh(document, actions) {
   const mode = el("select", { id: "fresh-mode" });
   const effort = el("select", { id: "fresh-effort" });
   model.setAttribute("aria-label", "Model");
-  mode.setAttribute("aria-label", "Mode");
+  mode.setAttribute("aria-label", "Permission mode");
   effort.setAttribute("aria-label", "Effort");
   const runs = el("select", { id: "fresh-runs" });
   runs.setAttribute("aria-label", "Runs on");
@@ -70,14 +70,19 @@ export function createFresh(document, actions) {
   const runsSay = el("p", { id: "fresh-runs-say", class: "hint", role: "status" });
   // Said before Start is pressed: nobody is signed in, or the connection cannot be used (GET /api/ready). Start stays: only the person knows.
   const runsNeed = el("p", { id: "fresh-runs-need", class: "problem", role: "status" });
-  const runsPart = el("span", { class: "whole", hidden: true }, "on ", runs, ".");
-  const runsJoin = el("span", { text: "." }); // what stands before it: a comma, or the end when it is not there
   const modelId = el("input", { id: "fresh-model-id", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false, placeholder: "The model's id" });
   modelId.setAttribute("aria-label", "The model's id");
   modelId.setAttribute("aria-describedby", "fresh-model-say");
   const modelPart = el("div", { class: "fresh-model", hidden: true }, el("div", { class: "row" }, modelId),
     el("p", { id: "fresh-model-say", class: "hint", text: "The id as the connection knows it. Claude Code does not support models other than Claude through a gateway: they may fail or behave oddly." }));
-  const opts = el("p", { class: "sentence" }, el("span", { class: "clause does" }, "The agent ", mode, el("span", { text: "," })), " ", el("span", { class: "clause" }, "uses ", model, " at ", el("span", { class: "whole" }, effort, runsJoin), " ", runsPart));
+  // Each choice under the name Claude's own apps give it; what the mode means for you is said under them.
+  const choice = (name, select) => el("label", {}, el("span", { text: name }), " ", select);
+  const modeSay = el("p", { id: "fresh-mode-say", class: "hint" });
+  mode.setAttribute("aria-describedby", "fresh-mode-say");
+  effort.title = EFFORT_HINT;
+  const runsPart = choice("Runs on", runs);
+  runsPart.hidden = true;
+  const opts = el("div", { class: "choices" }, choice("Model", model), choice("Effort", effort), choice("Permission mode", mode), runsPart);
 
   const text = el("textarea", { id: "fresh-text", rows: 1, dir: "auto", placeholder: "Say what you want done, or begin with nothing" });
   text.setAttribute("aria-label", "First message");
@@ -96,13 +101,13 @@ export function createFresh(document, actions) {
   const about = el("span", {});
   const mark = el("span", {});
   title.append(about, el("span", { class: "tail" }, project, mark));
-  // What there is to know of the choices stands over the line, by what is written: under it there is room for the sentence and no more. In a window too
+  // What there is to know of the choices stands over the line, by what is written: under it there is room for the choices and no more. In a window too
   // short for all of it, the question goes up out of sight before what was just said does.
   const above = el("div", { class: "above" }, title, pathRow, whereSay, browser, modelPart, runsSay, runsNeed);
   const near = () => void (browser.hidden && (above.scrollTop = above.scrollHeight));
   const node = el("section", { id: "fresh", class: "pane fresh", hidden: true },
     above, form,
-    el("div", { class: "under" }, el("div", { class: "under-say" }, opts), el("div", { class: "under-do" }, attach, back)));
+    el("div", { class: "under" }, el("div", { class: "under-say" }, opts, modeSay), el("div", { class: "under-do" }, attach, back)));
   node.setAttribute("aria-labelledby", "fresh-title");
 
   let folderCommands = null; // the commands of `commandsFor`, once they have come
@@ -257,7 +262,6 @@ export function createFresh(document, actions) {
     if (mine !== connSeq) return;
     conns = r.ok ? r.connections : null;
     runsPart.hidden = !conns;
-    runsJoin.textContent = conns ? "," : ".";
     if (!conns) {
       // The session then takes the one in use, whichever it is, and says so.
       connection = null;
@@ -265,7 +269,7 @@ export function createFresh(document, actions) {
     }
     runs.textContent = "";
     for (const c of conns) runs.append(el("option", { value: c.name, text: displayName(c.name) }));
-    runs.append(el("option", { value: MORE, text: "another connection" }));
+    runs.append(el("option", { value: MORE, text: "Another connection" }));
     chooseConnection(conns.find((c) => c.name === before)?.name ?? r.inUse, r.problem);
   }
 
@@ -310,27 +314,30 @@ export function createFresh(document, actions) {
     // Claude Code's own list usually has a "default" entry; our blank one is only for when it does not.
     const ownModel = models.some((m) => m.id === "default");
     const ownMode = modes.includes("default");
-    if (!ownModel) model.append(el("option", { value: "", text: "the usual model" }));
+    if (!ownModel) model.append(el("option", { value: "", text: "Default" }));
     for (const m of models) model.append(el("option", { value: m.id, text: modelName(m.id, models) ?? m.id }));
-    model.append(el("option", { value: OTHER_MODEL, text: "another model" }));
+    model.append(el("option", { value: OTHER_MODEL, text: "Another model" }));
     model.value = keepModel === OTHER_MODEL || models.some((m) => m.id === keepModel) ? keepModel : ownModel ? "default" : "";
     mode.textContent = "";
-    if (!ownMode) mode.append(el("option", { value: "", text: "asks as usual" }));
+    if (!ownMode) mode.append(el("option", { value: "", text: "Default" }));
     for (const m of modes) mode.append(el("option", { value: m, text: modeLabel(m) }));
     mode.value = modes.includes(keepMode) ? keepMode : ownMode ? "default" : "";
+    sayMode();
     fillEffort();
   }
+
+  const sayMode = () => setTextIfChanged(modeSay, modeHint(mode.value));
 
   function fillEffort() {
     modelPart.hidden = model.value !== OTHER_MODEL;
     const efforts = (caps()?.models ?? []).find((m) => m.id === model.value)?.efforts ?? [];
     const keep = effort.value;
     effort.textContent = "";
-    effort.append(el("option", { value: "", text: "its usual effort" }));
+    effort.append(el("option", { value: "", text: "Default" }));
     for (const e of efforts) effort.append(el("option", { value: e, text: effortLabel(e) }));
     effort.value = efforts.includes(keep) ? keep : "";
     effort.disabled = !efforts.length;
-    effort.title = efforts.length ? "" : "This model has no other efforts to choose from.";
+    effort.title = efforts.length ? EFFORT_HINT : "This model has no other efforts to choose from.";
   }
 
   browse.addEventListener("click", () => {
@@ -356,6 +363,7 @@ export function createFresh(document, actions) {
     typedPath++;
     wantCommands(COMMANDS_DELAY_MS);
   });
+  mode.addEventListener("change", sayMode);
   model.addEventListener("change", () => {
     fillEffort();
     near();
