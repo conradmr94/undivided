@@ -92,7 +92,7 @@ export function createView(actions, kit, own) {
   const $ = (id) => document.getElementById(id);
   const body = document.body;
   const nodes = {
-    overview: $("overview"), ovCol: $("ov-col"), projects: $("projects"), filter: $("filter"), newSession: $("new-session"),
+    overview: $("overview"), ovCol: $("ov-col"), projects: $("projects"), filter: $("filter"), newSession: $("new-session"), newProject: $("new-project"),
     sessionScreen: $("session-screen"), side: $("side"), tray: $("tray"), elsewhereZone: $("elsewhere-zone"), elsewhereNote: $("elsewhere-note"),
   };
   /** @type {Page} */

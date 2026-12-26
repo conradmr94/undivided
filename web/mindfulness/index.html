@@ -59,6 +59,7 @@
     <div class="under">
       <div class="under-do">
         <button id="new-session" type="button" class="go" title="A new session, in one of your projects or in another folder">New session</button>
+        <button id="new-project" type="button" class="go" title="A new project: choose its folder and begin its first session">New project</button>
         <button id="ov-menu" type="button" aria-controls="ov-foot" aria-expanded="false">Settings</button>
         <button id="close-day" type="button" title="Today's projects on one page: where each stands, and a line for next time">Close the day</button>
       </div>
@@ -89,7 +90,7 @@
 
 <div id="session-screen" class="screen session" role="main" aria-label="The project you are in">
   <header class="head">
-    <h1 class="here"><button id="to-overview" type="button" aria-keyshortcuts="S"><span id="here-name"></span></button></h1>
+    <h1 class="here"><button id="to-overview" type="button" aria-keyshortcuts="S"><span class="way-back"><span aria-hidden="true">←</span> <span class="way-word">Projects</span></span> <span id="here-name"></span></button></h1>
     <input id="here-one" class="here-one mine" type="text" dir="auto" autocomplete="off" placeholder="The one thing you are here to do" aria-label="The one thing you are here to do. Only you see it.">
     <p id="here-title" class="sr" dir="auto"></p>
     <div id="elsewhere-zone" class="elsewhere-zone">

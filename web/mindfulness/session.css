@@ -4,6 +4,9 @@
 .head { grid-row: 1; grid-column: 1; align-self: start; z-index: 4; min-width: 0; height: 5rem; padding: 1.35rem var(--x) 0; display: flex; align-items: baseline; gap: 0 1.4rem; font-size: var(--t-small); }
 .here { flex: none; max-width: 45%; font-size: inherit; }
 .here button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--page-ink); font-weight: var(--w-name); }
+/* the way out is said, and the name after it is where you are */
+.way-back { color: var(--page-ink-quiet); font-weight: var(--w-read); margin-right: 0.7rem; }
+.here button:hover .way-back { color: var(--page-ink); }
 /* the one thing you are here to do: yours, so it is in the face of what you write. No line under it until it is being written. */
 .here-one { flex: 1 1 6rem; min-width: 0; font-size: calc(1rem * var(--text)); color: var(--page-ink-said) !important; border-bottom-color: transparent !important; box-shadow: none !important; text-overflow: ellipsis; }
 .here-one::placeholder { font-size: var(--t-small); }
@@ -56,6 +59,8 @@ body:has(:is(.side, .tray):not([hidden])) .fake-mark { left: 1rem; right: auto; 
   .head { height: auto; padding-block: 0.3rem 0; display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); }
   .here { max-width: none; min-width: 0; }
   .here button { min-height: 2.5rem; }
+  .way-word { display: none; } /* the arrow says it where there is no room for the word */
+  .way-back { margin-right: 0.3rem; }
   .here-one { grid-row: 2; grid-column: 1 / -1; padding-top: 0; }
   /* in large words the two do not fit on one row: what waits has a row of its own, so its name can be read, and all under the head begins lower by it */
   :root:is([data-size^="large"], [data-face="dyslexia"]) .session:has(.elsewhere:not([hidden])) { --head-more: 2.5rem; --head: 7.9rem;

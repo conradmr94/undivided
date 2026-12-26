@@ -94,6 +94,8 @@ The first line says what matters now, by name: who needs an answer, who is at wo
 
 Type to find a project. Enter opens the only match, or the one that waits on you. A project with several sessions shows the list of them first, unless one of them needs an answer.
 
+**New project**, on the projects page, asks which folder the work is in: type its path or look through the folders, and its first session begins there. The folder has to exist already.
+
 **New session** asks what you want to do, and in which folder: one of your projects, an empty folder, or another one. Under your answer is one sentence with the other choices in it: how it asks before it acts, the model, the effort, and the connection. Each can be changed there.
 
 ### Arriving

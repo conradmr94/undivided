@@ -241,3 +241,38 @@ test("a new session: the same trouble is said once", async (t) => {
   assert.equal(text(w, "fresh-runs-say"), "");
   assert.match(css("fresh.css"), /body:has\(#fresh:not\(\[hidden\]\)\) #error \{ display: none; \}/, "nor at the top of the window as well");
 });
+
+test("a new project can be begun while there are others, and the way back returns to the word that began it", async (t) => {
+  const w = await mindful(t, { sessions: [live("LA", "/work/alpha")] });
+  await w.clock(2500);
+  const begin = w.$("new-project");
+  assert.deepEqual([begin.hidden, begin.textContent], [false, "New project"]);
+  begin.click();
+  await settle();
+  assert.equal(w.$("fresh").hidden, false);
+  assert.match(text(w, "fresh-title"), /Which folder is the work in\?/);
+  assert.equal(w.$("fresh-project").hidden, true, "a folder is asked for, not one of the projects there are");
+  w.$("fresh").querySelector(".top-back").click();
+  assert.deepEqual([w.$("fresh").hidden, w.$("ov-col").hidden], [true, false]);
+  assert.equal(document.activeElement, begin);
+});
+
+test("a project's page: the way back is at the top too, and a new session begun there goes back to it, by Esc as by Back", async (t) => {
+  const w = await mindful(t, { sessions: [live("LA", "/work/alpha"), live("LB", "/work/alpha")] });
+  await w.clock(2500);
+  w.$("projects").querySelector("a.go").click();
+  await settle();
+  const pane = w.$("projpane");
+  assert.equal(pane.hidden, false);
+  assert.equal(pane.children[0].className, "top-back", "before everything else on the page");
+  for (const back of [() => w.$("fresh").querySelector(".top-back").click(), () => w.press("Escape")]) {
+    pane.querySelector(".sill").querySelector("button").click();
+    await settle();
+    assert.deepEqual([pane.hidden, w.$("fresh").hidden], [true, false]);
+    await back();
+    await settle();
+    assert.deepEqual([pane.hidden, w.$("fresh").hidden], [false, true]);
+  }
+  pane.querySelector(".top-back").click();
+  assert.deepEqual([pane.hidden, w.$("ov-col").hidden], [true, false]);
+});

@@ -11,6 +11,7 @@ export function createPages(page) {
   const { actions, nodes } = page;
 
   let paneFrom = null; // the project (its key) a page was opened from, so closing goes back to it
+  let begunFrom = nodes.newSession; // the word the new-session page was opened with from the overview: Back puts the cursor on it
   let freshFrom = null; // the project whose page New session was opened from: Back returns to that page, not to all projects
   const fresh = createFresh(document, {
     dirs: (p, o) => actions.dirs(p, o),
@@ -24,12 +25,7 @@ export function createPages(page) {
     ready: (name) => actions.ready(name),
     openConnections: () => openConnections(true),
     projects: () => page.overview.all.filter((p) => p.cwd && !isAside(p.cwd)).map((p) => ({ name: p.name, cwd: p.cwd })),
-    close: () => {
-      const p = freshFrom !== null ? page.overview.find(freshFrom) : null;
-      freshFrom = null;
-      if (p) openProject(p);
-      else closePane(true);
-    },
+    close: () => closeFresh(),
     start: async (cwd, opts) => {
       page.arrive.picking();
       page.arrive.headFor(rootOf(cwd));
@@ -85,9 +81,17 @@ export function createPages(page) {
     fresh.open(cwd, as);
     page.lit();
   }
+  /** Out of the new-session page: to the project's page it was opened from, else to the overview. */
+  function closeFresh() {
+    const p = freshFrom !== null ? page.overview.find(freshFrom) : null;
+    freshFrom = null;
+    if (p) openProject(p);
+    else closePane(true);
+  }
   /** Something new, begun from the overview itself and from no project on it. */
   function beginNew(as) {
     paneFrom = null;
+    begunFrom = as === "project" ? nodes.newProject : nodes.newSession;
     openFresh(null, as);
   }
   function openProject(p) {
@@ -107,9 +111,10 @@ export function createPages(page) {
     if (page.overview.welcome.isShown) page.overview.askReady(); // a connection may have been added, or chosen
     if (!back) return;
     if (page.overview.welcome.isShown) return void page.overview.welcome.focus();
-    if (!page.overview.focusOn(paneFrom)) nodes.newSession.focus();
+    if (!page.overview.focusOn(paneFrom)) begunFrom.focus();
   }
   nodes.newSession.addEventListener("click", () => beginNew());
+  nodes.newProject.addEventListener("click", () => beginNew("project"));
 
   return {
     /** The project's page and the new-session page themselves: isOpen, and what each file says of its own. */
@@ -125,12 +130,13 @@ export function createPages(page) {
     beginNew,
     /** The connections. `from`: what the cursor goes back to. */
     openConnections,
-    /** Back to the page of projects. `back`: the cursor goes to the project the page was opened from, else to New session. */
+    /** Back to the page of projects. `back`: the cursor goes to the project the page was opened from, else to the word it was opened with. */
     close: closePane,
     /** Esc, in whichever is open: one step back. */
     escape() {
       if (conns.isOpen && conns.step()) return; // out of its form, or a question about removing one: Esc keeps it
       if (conns.isOpen) closeConnections();
+      else if (fresh.isOpen) closeFresh();
       else closePane(true);
     },
   };

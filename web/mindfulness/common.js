@@ -82,3 +82,10 @@ export function keptChoice(key, ids) {
     },
   };
 }
+
+/** The way back at the top left of a page, where the eye begins. The page's Back under the line does the same. Its look is pages.css's. */
+export function backAtTop(words, title, run) {
+  const b = el("button", { type: "button", class: "top-back", title }, el("span", { "aria-hidden": "true", text: "←" }), ` ${words}`);
+  b.addEventListener("click", run);
+  return b;
+}

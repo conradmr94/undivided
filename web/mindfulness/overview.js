@@ -63,10 +63,10 @@ export function createOverview(page) {
     const held = document.activeElement;
     const had = welcome.contains(held);
     // With no project there is nothing to find and no day to close, and there is one way to begin: the welcome's own, on the line.
-    for (const n of [nodes.filter, nodes.newSession, $("close-day")]) n.hidden = on;
+    for (const n of [nodes.filter, nodes.newSession, nodes.newProject, $("close-day")]) n.hidden = on;
     welcome.show(on);
     if (!on) return void (had && nodes.newSession.focus());
-    if (held === nodes.filter || held === nodes.newSession || held === document.body) welcome.focus();
+    if (held === nodes.filter || held === nodes.newSession || held === nodes.newProject || held === document.body) welcome.focus();
     askReady();
   }
 
