@@ -29,7 +29,6 @@ body:has(#fresh:not([hidden])) #error { display: none; }
 .fresh .does > select { min-width: 0; white-space: normal; }
 .fresh .does > span { align-self: last baseline; } /* where the choice is on two lines the comma is after the second */
 .fresh-model { margin-top: 1.1rem; max-width: 36rem; }
-.fresh-model > .hint { margin-top: 0.4rem; }
 .browser { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.1rem; }
 .crumbs, .crumb { font-size: var(--t-small); color: var(--page-ink-quiet); overflow-wrap: anywhere; }
 .crumb { min-height: 0; padding: 0.1rem 0; }

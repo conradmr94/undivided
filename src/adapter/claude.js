@@ -4,7 +4,7 @@
 //
 //   const adapter = createAdapter({ query?, env?, connections?, pathToClaudeCodeExecutable?, capabilitiesRetryMs? });
 //        `connections` is the store of src/connections.js; without one, every session runs on the Claude login.
-//   adapter.capabilities({ connection? }?) -> Promise<{ modes: string[], models: { id, label, efforts }[], commands: { name, description, argumentHint? }[] }>
+//   adapter.capabilities({ connection? }?) -> Promise<{ modes: string[], models: { id, label, efforts, resolves, older }[], commands: { name, description, argumentHint? }[] }>
 //        `commands` is the SDK's supportedCommands(), less the commands that stay in the Claude Code CLI (commands.js).
 //   adapter.commandsIn(cwd) -> Promise<{ name, description, argumentHint? }[]>   what `/` offers in a session started in that folder, before any
 //        session exists (the new-session window): see "A folder's commands" below. Never throws; with no folder, or when Claude Code cannot
@@ -174,9 +174,10 @@ import { assertSessionId, isSessionId } from "./session-id.js";
 import { checkImages, describeImages, imageBlocks } from "./images.js";
 import { checkCommand, cliOnlyNames, offeredCommands, slashName, terminalCommandsOf } from "./commands.js";
 import { ActRefused, checkTitle, rewindAnswer } from "./acts.js";
-import { childEnv, ConnectionRefused, connectionRefusal, describeChosen, describeReport, createKeyStream, HEADERS_WORDS, pinnedSettings, readProjectSettings, readUserSettings, redact, workingTrees } from "../connections.js";
+import { childEnv, ConnectionRefused, connectionRefusal, describeChosen, describeReport, createKeyStream, goesToAnthropic, HEADERS_WORDS, pinnedSettings, readProjectSettings, readUserSettings, redact, workingTrees } from "../connections.js";
 import { BYPASS_WORDS, claudeFolder, HOME_WORDS, holdsPrivate, limitRules, privatePlaces, privateRules, sessionFolders } from "./private-rules.js";
 import { createClaudeAi, refusalHere, WORDS } from "./claude-ai.js";
+import { offeredModels } from "./models.js";
 import { createPrograms, LATER_WORDS, NO_PROMPT, NO_WORDS } from "./programs.js";
 import { keysBeside, keysInTranscript } from "./transcript-keys.js";
 import { createLinkGuard, createWaiting, LINK_NOTICE, loadedWords, openedByRules, openedFolders, PARTLY_WORDS, sessionHooks, touched } from "./private-links.js";
@@ -374,8 +375,7 @@ export function createAdapter({ query, sessions, env = process.env, connections 
       // Isolation (no settings sources, nothing saved): this only asks the SDK what it supports.
       const q = fn({ prompt: input, options: { env: { ...connected.env, ...STILL }, settings: { env: STILL }, tools: [], settingSources: [], persistSession: false, ...(pathToClaudeCodeExecutable ? { pathToClaudeCodeExecutable } : {}) } });
       try {
-        const list = await q.supportedModels();
-        const models = list.map((m) => ({ id: m.value, label: m.displayName ?? m.value, efforts: m.supportedEffortLevels ?? [] }));
+        const models = offeredModels(await q.supportedModels(), { anthropic: goesToAnthropic(connected.connection, connected.env, connected.user) });
         // Without settings sources this is the built-in list; a session's own (commands()) has the project's too.
         const commands = await Promise.resolve(q.supportedCommands?.()).then((rows) => withLoop(offeredCommands(rows), connected.env), () => []);
         return { value: { modes: [...MODES], models, commands }, until: Infinity };
