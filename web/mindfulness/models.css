@@ -1,0 +1,8 @@
+/* More models (kit/models.js): the older models and a box for one by its id, in the new-session window and among a session's controls. */
+.modellist { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.2rem 1.4rem; }
+.modellist button { text-align: start; }
+.modellist button[aria-pressed="true"] { color: var(--page-ink); font-weight: var(--w-name); }
+#bar #model-more { flex: 1 1 100%; padding: 0.4rem 0 0.8rem; }
+#bar #model-more .row { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; align-items: baseline; }
+#bar #model-more .row > input { flex: 1 1 12rem; min-width: 0; }
+:is(.fresh-model, #model-more) > .hint { margin-top: 0.4rem; color: var(--page-ink-quiet); font-size: var(--t-small); }

@@ -327,7 +327,7 @@ An API key, OpenRouter, a gateway and the clouds are billed by use, by whoever r
 
 ### Models
 
-The list of models follows the connection. To use one that is not listed, choose **another model** in the sentence of the new-session window, and type its id. Claude Code does not support models other than Claude through a gateway: they may fail or behave oddly.
+The list has the newest Claude models, each with its version, and follows the connection. **More models**, the last in the list, opens the older ones and a box for any other model by its id. It is there in the new-session window and in a session's controls. Your plan or organisation may not have every older model; the session then says so. Through a gateway or a cloud no older models are listed, since the ids there are its own. Claude Code does not support models other than Claude through a gateway: they may fail or behave oddly.
 
 ## Using Undivided from another device
 

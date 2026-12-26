@@ -14,12 +14,13 @@
 // folder that is no longer the one chosen is dropped.
 //
 // What it runs on: the connection is chosen here (the one in use, unless another is picked) and the session keeps it. The lists of models
-// and efforts are those of the connection chosen (GET /api/capabilities?connection=); a model that is not listed can be typed in by its id.
+// and efforts are those of the connection chosen (GET /api/capabilities?connection=); the older ones, and one by its id, are behind "More models".
 // "Connections" opens the page where they are added and removed, and coming back finds this window as it was.
 //
 // Everything is built with createElement and textContent.
 import { el, put } from "../kit/dom.js";
-import { modeLabel, modelName, effortLabel } from "../kit/format.js";
+import { modeLabel, effortLabel } from "../kit/format.js";
+import { createModelPicker } from "../kit/models.js";
 import { displayName, setTextIfChanged } from "../kit/composer.js";
 import { folderInside, folderSteps, isWholePath } from "../kit/portfolio.js";
 import { createComposer } from "../kit/composer-ui.js";
@@ -74,11 +75,8 @@ export function createFresh(document, actions) {
   const runsNeed = el("p", { id: "fresh-runs-need", class: "problem", role: "status" });
   const runsPart = el("span", { class: "whole", hidden: true }, "on ", runs, ".");
   const runsJoin = el("span", { text: "." }); // what stands before it: a comma, or the end when it is not there
-  const modelId = el("input", { id: "fresh-model-id", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false, placeholder: "The model's id" });
-  modelId.setAttribute("aria-label", "The model's id");
-  modelId.setAttribute("aria-describedby", "fresh-model-say");
-  const modelPart = el("div", { class: "fresh-model", hidden: true }, el("div", { class: "row" }, modelId),
-    el("p", { id: "fresh-model-say", class: "hint", text: "The id as the connection knows it. Claude Code does not support models other than Claude through a gateway: they may fail or behave oddly." }));
+  const modelPart = el("div", { id: "fresh-model-more", class: "fresh-model", hidden: true });
+  const picks = createModelPicker({ select: model, more: modelPart, choose: () => fillEffort(), opened: () => near() });
   const opts = el("p", { class: "sentence" }, el("span", { class: "clause does" }, "The agent ", mode, el("span", { text: "," })), " ", el("span", { class: "clause" }, "uses ", model, " at ", el("span", { class: "whole" }, effort, runsJoin), " ", runsPart));
 
   const text = el("textarea", { id: "fresh-text", rows: 1, dir: "auto", placeholder: "Say what you want done, or begin with nothing" });
@@ -119,7 +117,6 @@ export function createFresh(document, actions) {
   let connSeq = 0;
   const caps = () => connCaps ?? actions.capabilities();
 
-  const OTHER_MODEL = "another model"; // no model's id: an id has no space
   const NONE = "none"; // values no folder's path can be (a path is absolute)
   const OTHER = "other";
   let kind = "session"; // "session": a project is picked from the list. "project": a folder is browsed to.
@@ -309,16 +306,12 @@ export function createFresh(document, actions) {
     const has = caps();
     const models = has?.models ?? [];
     const modes = has?.modes ?? [];
-    const keepModel = model.value;
     const keepMode = mode.value;
-    model.textContent = "";
     // Claude Code's own list usually has a "default" entry; our blank one is only for when it does not.
     const ownModel = models.some((m) => m.id === "default");
     const ownMode = modes.includes("default");
-    if (!ownModel) model.append(el("option", { value: "", text: "the usual model" }));
-    for (const m of models) model.append(el("option", { value: m.id, text: modelName(m.id, models) ?? m.id }));
-    model.append(el("option", { value: OTHER_MODEL, text: "another model" }));
-    model.value = keepModel === OTHER_MODEL || models.some((m) => m.id === keepModel) ? keepModel : ownModel ? "default" : "";
+    const keepModel = picks.typed || models.some((m) => m.id === picks.value) ? picks.value : ownModel ? "default" : "";
+    picks.fill({ models, value: keepModel, blank: ownModel ? null : "the usual model" });
     mode.textContent = "";
     if (!ownMode) mode.append(el("option", { value: "", text: "asks as usual" }));
     for (const m of modes) mode.append(el("option", { value: m, text: modeLabel(m) }));
@@ -327,8 +320,7 @@ export function createFresh(document, actions) {
   }
 
   function fillEffort() {
-    modelPart.hidden = model.value !== OTHER_MODEL;
-    const efforts = (caps()?.models ?? []).find((m) => m.id === model.value)?.efforts ?? [];
+    const efforts = (caps()?.models ?? []).find((m) => m.id === picks.value)?.efforts ?? [];
     const keep = effort.value;
     effort.textContent = "";
     effort.append(el("option", { value: "", text: "its usual effort" }));
@@ -360,17 +352,6 @@ export function createFresh(document, actions) {
   path.addEventListener("input", () => {
     typedPath++;
     wantCommands(COMMANDS_DELAY_MS);
-  });
-  model.addEventListener("change", () => {
-    fillEffort();
-    near();
-    if (!modelPart.hidden) modelId.focus({ preventScroll: true });
-  });
-  // Enter in the box for the model's id goes on to the message; it never starts the session.
-  modelId.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || e.isComposing) return;
-    e.preventDefault();
-    text.focus();
   });
   runs.addEventListener("change", () => {
     if (runs.value !== MORE) return chooseConnection(runs.value);
@@ -417,11 +398,7 @@ export function createFresh(document, actions) {
       say("Choose a folder first.");
       return void path.focus();
     }
-    const otherModel = model.value === OTHER_MODEL;
-    if (otherModel && !modelId.value.trim()) {
-      say("Type the model's id, or choose a model from the list.");
-      return void modelId.focus();
-    }
+    picks.commit(); // an id that is typed and not yet pressed for is meant
     busy = true;
     send.disabled = true;
     send.textContent = "Beginning"; // Claude Code can take some seconds to start
@@ -437,7 +414,7 @@ export function createFresh(document, actions) {
         if (!s.ok) return void say(s.error);
         cwd = s.cwd;
       }
-      const r = await actions.start(cwd, { connection: connection ?? undefined, model: otherModel ? modelId.value.trim() : given(model.value), mode: given(mode.value), effort: effort.value || undefined, text: text.value, images: taken.images });
+      const r = await actions.start(cwd, { connection: connection ?? undefined, model: given(picks.value), mode: given(mode.value), effort: effort.value || undefined, text: text.value, images: taken.images });
       if (!r.ok) return void say(r.error ?? "The session could not be started.");
       text.value = "";
       composer.reset();

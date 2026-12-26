@@ -1091,15 +1091,14 @@ test("the new-session window: the connection is chosen, its models are listed, o
   assert.deepEqual([w.$("fresh").hidden, w.$("conns").hidden, w.$("fresh-text").value, w.$("fresh-runs").value], [false, true, "a first message", "g.example"], "back in the window as it was");
   assert.equal(w.doc.activeElement, w.$("fresh-runs"));
 
-  pick(w, "fresh-model", "another model");
-  assert.equal(w.doc.activeElement, w.$("fresh-model-id"));
+  pick(w, "fresh-model", "more models");
+  assert.equal(w.$("fresh-model-more").hidden, false);
+  assert.equal(w.doc.activeElement, w.$("fresh-model-id"), "no older models on a gateway: only the box for an id");
   assert.match(words(w, "fresh"), /Claude Code does not support models other than Claude through a gateway/);
   const start = async () => {
     w.$("fresh").querySelector("form").dispatchEvent({ type: "submit", bubbles: true });
     await settle();
   };
-  await start();
-  assert.ok(!w.posts.some((p) => p.url === "/api/sessions"), "no id: nothing starts");
   w.$("fresh-model-id").value = " maker/some-model ";
   await start();
   const made = w.posts.find((p) => p.url === "/api/sessions").body;
