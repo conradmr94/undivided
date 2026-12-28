@@ -88,7 +88,7 @@ Every screen has the same three places: one thing to read, a line you write or p
 
 ### Your projects
 
-![The page of projects: a list with a small picture and a name for each, and beside it what was worked on there last and how it stands. The projects and the agent in the picture are made up.](images/overview.png)
+![The page of projects: a list with a small picture and a name for each, and beside it what was worked on there last and how it stands. The projects and the agent in the picture are made up.](images/overview.webp)
 
 Each project has a row with a picture of its own, drawn from its folder's name. Beside the name is what was worked on there last, by the name of the session, and under that how it stands: what it is waiting for, what it is doing and for how long, or when it was last active, with the line you left for next time.
 

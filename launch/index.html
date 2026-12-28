@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- The launch page. Its pictures are of the demo, in images/. `node tools/build-launch.js <folder>` puts it beside its fonts and the demo for a browser. -->
+<meta charset="utf-8">
+<title>Undivided for Claude Code</title>
+<meta name="claude:search" content="Launch page for Undivided, a calm, open source interface for building with Claude Code in your own browser. It shows the app's screens, lets a visitor step through a twelve-minute wait, and gives the install commands. Night sky over still water, with one light on the horizon and one section in daylight. A product landing page.">
+<meta name="description" content="A calm interface for building with Claude Code, on your own computer, in your browser. Open source.">
+<meta property="og:title" content="Undivided">
+<meta property="og:description" content="A calm interface for building with Claude Code.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e14">
+<link rel="icon" type="image/svg+xml" href="images/mark.svg">
+<link rel="stylesheet" href="launch.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="sky" src="images/horizon.webp" alt="" width="2200" height="1200">
+  <nav class="wide" aria-label="Site">
+    <a class="brand" href="#top" id="top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffc19a" d="M8 20a8 8 0 0 1 16 0z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 20h28M7 25h18"/></svg>Undivided</a>
+    <a class="far" href="https://github.com/conradmr94/undivided/blob/HEAD/docs/mindful-development.md">The practice</a>
+    <a class="far" href="https://github.com/conradmr94/undivided/blob/HEAD/docs/guide.md">Guide</a>
+    <a href="https://github.com/conradmr94/undivided">GitHub</a>
+  </nav>
+  <div class="wide say">
+    <h1>One thing in front of you, however many agents you run</h1>
+    <p>Undivided is a calm interface for building with Claude Code. It says in plain words what each agent is doing, and calls you only when one needs an answer.</p>
+  </div>
+  <div class="wide shore">
+    <a class="press go" href="#install">Install it</a>
+    <a class="press" data-demo href="demo/">Try the demo</a>
+    <p>Free and open source. It runs on your own computer, in your browser.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="wide">
+  <div class="lead">
+    <h2>Every project, and how it stands</h2>
+    <p>One list tells you what was worked on last, what is running, and which project is waiting for you. Each has a picture of its own, so you know it before you read its name.</p>
+  </div>
+  <picture>
+    <source media="(max-width: 560px)" srcset="images/projects-phone.webp" width="780" height="1688">
+    <img class="shot" src="images/projects.webp" width="1800" height="1295" alt="The projects page. harbor-map wants to change slack.ts and is marked in a warm colour, tide-journal is running a command, and six quieter projects follow. The projects are made up.">
+  </picture>
+</section>
+
+<section class="wide" id="waiting">
+  <div class="lead">
+    <h2>You can look away</h2>
+    <p>While an agent works, one key leaves you a single sentence and a light on the horizon. The light rises as the minutes pass, too slowly to see it move. The work comes back when the agent needs you, or is done.</p>
+  </div>
+  <div class="wait">
+    <div class="stack">
+      <img class="shot on" src="images/wait-0.webp" width="1560" height="1020" alt="The quiet view just after it was opened: one sentence says what the agent is doing, and the light is low on the horizon. The project is made up.">
+      <img class="shot" src="images/wait-3.webp" width="1560" height="1020" alt="The same view after 3 minutes. The light is a little higher.">
+      <img class="shot" src="images/wait-6.webp" width="1560" height="1020" alt="The same view after 6 minutes. The light is higher still.">
+      <img class="shot" src="images/wait-9.webp" width="1560" height="1020" alt="The same view after 9 minutes. The light spreads over the water.">
+      <img class="shot" src="images/wait-12.webp" width="1560" height="1020" alt="The same view after 12 minutes. The light is bright and wide.">
+    </div>
+    <fieldset>
+      <legend>See the wait after</legend>
+      <label><input type="radio" name="wait" id="w0" checked><span>Just now</span></label>
+      <label><input type="radio" name="wait" id="w3"><span>3 min</span></label>
+      <label><input type="radio" name="wait" id="w6"><span>6 min</span></label>
+      <label><input type="radio" name="wait" id="w9"><span>9 min</span></label>
+      <label><input type="radio" name="wait" id="w12"><span>12 min</span></label>
+    </fieldset>
+  </div>
+</section>
+
+<section class="wide beside">
+  <div>
+    <h2>Read it, then answer</h2>
+    <p>A request fills the page. You see the exact command or the exact change, and what has not happened yet.</p>
+    <ul>
+      <li>Typing a message never answers a request.</li>
+      <li>You can say no and give the reason in one go.</li>
+      <li>What the agent says about its own request is marked as the agent's words.</li>
+      <li>A request that has just appeared takes no answer for half a second, so a stray click cannot allow it.</li>
+    </ul>
+  </div>
+  <picture>
+    <source media="(max-width: 560px)" srcset="images/answer-phone.webp" width="780" height="1688">
+    <img class="shot" src="images/answer.webp" width="1600" height="1619" alt="A request: The agent wants to change slack.ts. The lines that would go and the ones that would come are shown, with the words Nothing has changed yet, and Allow and Deny under them. The project is made up.">
+  </picture>
+</section>
+
+<section class="wide pair">
+  <figure>
+    <img class="shot" src="images/leave.webp" width="1560" height="1020" alt="Leaving a project: the page says where it stands and has a line to write for next time. The project is made up.">
+    <figcaption><h2>Leave a line</h2><p>On the way out it says where things stand, and keeps one line for next time. The agent never sees it, and the session goes on as it was.</p></figcaption>
+  </figure>
+  <figure>
+    <img class="shot" src="images/arrive.webp" width="1560" height="1020" alt="Coming back to a project a day later: the line left there is the largest thing on the page, with what was asked and the agent's last words under it. The project is made up.">
+    <figcaption><h2>Pick it up again</h2><p>Come back hours later to that line, what you had asked, and how it ended. You don't have to read the conversation to find your place.</p></figcaption>
+  </figure>
+</section>
+
+<section class="day">
+  <div class="wide beside">
+    <div>
+      <h2>The Claude Code you already have, in the dark or in daylight</h2>
+      <p>Undivided changes what you see and leaves the agent's work alone. Your settings, hooks, MCP servers, skills and subagents work as they do in the terminal.</p>
+      <dl>
+        <div><dt>Runs on</dt><dd>Your Claude login, an Anthropic key, OpenRouter, another gateway, Bedrock, Vertex AI or Foundry.</dd></div>
+        <div><dt>At hand</dt><dd>Changes, files, a terminal, tasks, forking, and rewinding to before a message.</dd></div>
+        <div><dt>Made to read</dt><dd>Text size, spacing, page width, and a font made for readers with dyslexia. Everything works from the keyboard.</dd></div>
+      </dl>
+    </div>
+    <img class="shot" src="images/daylight.webp" width="1600" height="1151" alt="The projects page in daylight: dark words on a warm, pale ground. The projects are made up.">
+  </div>
+</section>
+
+<section class="wide" id="without">
+  <h2>What it leaves out</h2>
+  <div class="three">
+    <p><b>No account and no telemetry.</b> It makes no network calls of its own. Sessions go where Claude Code sends them.</p>
+    <p><b>No streaks, scores or timers.</b> No breathing exercises either, and no claim that it improves your focus or your health.</p>
+    <p><b>No agent of its own.</b> It does not plan, route or start work by itself. It is an interface to the agent you have.</p>
+  </div>
+</section>
+
+<section class="wide beside" id="install">
+  <div>
+    <h2>Install Undivided</h2>
+    <p>You need Node.js 20 or newer, and Claude Code signed in on this computer or an API key. It takes about 480 MB on disk.</p>
+    <p>This is early software, at version 0.2.0. It is developed and tested on Linux and in Chromium. It has not been tested on macOS or Windows, or with a screen reader. <a href="https://github.com/conradmr94/undivided#status">What to know before you rely on it</a></p>
+  </div>
+  <div class="steps">
+    <!-- LAUNCH: once `undivided` is on npm, the first command is: npm install -g undivided -->
+    <h3>Get it</h3>
+    <div class="cmd"><pre tabindex="0">git clone https://github.com/conradmr94/undivided.git
+cd undivided
+npm install &amp;&amp; npm link</pre><button type="button">Copy</button></div>
+    <h3>Start it</h3>
+    <div class="cmd"><pre tabindex="0">undivided</pre><button type="button">Copy</button></div>
+    <h3>Or look around first, with made-up projects</h3>
+    <div class="cmd"><pre tabindex="0">undivided --demo --port 4399</pre><button type="button">Copy</button></div>
+    <p id="copied" role="status"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wide">
+    <p>The projects and the agent in the pictures are made up.</p>
+    <p><a href="https://github.com/conradmr94/undivided">GitHub</a> <a href="https://github.com/conradmr94/undivided/blob/HEAD/docs/guide.md">Guide</a> <a href="https://github.com/conradmr94/undivided/blob/HEAD/docs/mindful-development.md">Mindful development</a> <a href="https://github.com/conradmr94/undivided/blob/HEAD/SECURITY.md">Security</a> <a href="https://github.com/conradmr94/undivided/blob/HEAD/LICENSE">Apache-2.0</a></p>
+  </div>
+</footer>
+
+<script src="launch.js"></script>
+</body>
+</html>

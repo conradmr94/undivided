@@ -1,8 +1,36 @@
 # Undivided
 
-Undivided is a calm interface for building with Claude Code, on your own computer, in your browser. It shows you one project at a time, says in plain words what the agent is doing, and calls you only when it needs an answer.
+**One thing in front of you, however many agents you run.**
 
-![Waiting in Undivided after twelve minutes: one sentence says what the agent is doing, under it is the line the person wrote for themselves, and there is a light on a dark horizon. The agent and the project in the picture are made up.](docs/images/hero.png)
+Undivided is a calm interface for building with Claude Code, on your own computer, in your browser. It says in plain words what each agent is doing, and calls you only when one needs an answer.
+
+[Install](#install) · [What it is like](#what-it-is-like) · [Guide](docs/guide.md) · [The practice behind it](docs/mindful-development.md)
+
+![Waiting in Undivided after twelve minutes: one sentence says what the agent is doing, under it is the line the person wrote for themselves, and there is a light on a dark horizon. The agent and the project in the picture are made up.](docs/images/hero.webp)
+
+<!-- LAUNCH: once the launch page is hosted (`node tools/build-launch.js <folder>` builds it, with the browser demo in demo/), put its address in the next line and take the line out of this comment.
+[Try it in your browser](ADDRESS/demo/): made-up projects and a made-up agent. Nothing to install, and nothing is sent anywhere.
+-->
+
+## Why
+
+You start a second agent to use the time the first one takes, and then a third. By the afternoon one has been waiting for an answer for twenty minutes, one is done and unread, and you are in another, trying to remember what you asked it.
+
+Undivided is built for that afternoon. The agents can all run. One project has the window, the others wait in a list that says how each one stands, and nothing calls you for work that is merely finished. We call the way of working mindful development, and the [guide to it](docs/mindful-development.md) is useful with or without this app.
+
+## What it is like
+
+**See where everything stands.** Each project has a picture of its own, what was worked on there last, and whether it is running, done, or waiting for you.
+
+![The page of projects: harbor-map wants to change slack.ts and is marked in a warm colour, tide-journal is running a command, and six quieter projects follow. The projects and the agent in the picture are made up.](docs/images/overview.webp)
+
+**Look away while it works.** `Ctrl+,` leaves one sentence and a light on the horizon that rises as the minutes pass. The work comes back when the agent needs you or is done.
+
+**Read, then answer.** You see what the agent wants to do, the exact command or diff, and what has not happened yet. Typing a message never answers a request.
+
+![Answering in Undivided: the page says that the agent wants to change slack.ts, shows the lines that would go and the ones that would come, and says that nothing has changed yet. Allow and Deny stand under it. The agent and the project in the picture are made up.](docs/images/answer.webp)
+
+**Leave a line, and find it again.** On the way out it says where things stand and keeps one line for next time. Come back hours later to that line, what you had asked, and how it ended.
 
 <details>
 <summary>A silent film of it, 35 seconds long. It starts to move when you open this.</summary>
@@ -13,11 +41,7 @@ The page itself, with the made-up projects and agent of `--demo`. Time is left o
 
 </details>
 
-You can run as many agents at once as you like, and the more you run, the more ways there are for your attention to go. Undivided is built around noticing that, and beginning again. We call it mindful development. The [guide to the practice](docs/mindful-development.md) is useful with or without this app.
-
-<!-- LAUNCH: once the browser demo is hosted (`node tools/build-site.js <folder>` builds it), put its address in the next line and take the line out of this comment.
-[Try it in your browser](ADDRESS): made-up projects and a made-up agent. Nothing to install, and nothing is sent anywhere.
--->
+It comes in the dark and in daylight, with a choice of font, text size and spacing, and works from the keyboard alone. The design follows published work on attention and interruption where there is some. The [references](docs/references.md) name it, and list [what rests on no evidence](docs/references.md#what-rests-on-no-evidence).
 
 ## Install
 
@@ -32,10 +56,8 @@ Undivided is not on npm yet. Until this page says it is, install it from source:
 
 ```bash
 git clone https://github.com/conradmr94/undivided.git
-```
-
-```bash
-cd undivided && npm install && npm link
+cd undivided
+npm install && npm link
 ```
 <!-- LAUNCH: end marker -->
 
@@ -54,20 +76,6 @@ undivided --demo --port 4399
 ```
 
 `undivided stop` stops it (add `--port 4399` for the demo). The [guide](docs/guide.md) has the rest.
-
-## Five moments
-
-- **Arriving.** Come back to a project after some hours and you get the line you left for yourself, what you had asked, and how it ended.
-- **Being in it.** One project fills the window. What the agent is doing now has a line of its own, and its finished steps fold away.
-- **Waiting.** `Ctrl+,` leaves a single sentence and a light on the horizon. The work comes back when the agent needs you or is done.
-- **Answering.** You see what it wants to do, the exact command or diff, and what has not happened yet. Typing a message never answers a request.
-- **Leaving.** It says where things stand and keeps one line for next time. Nothing in the session changes.
-
-And when you have been elsewhere for a while, it says what you were here for and what has happened since.
-
-![Answering in Undivided: the page says that the agent wants to change slack.ts, shows the lines that would go and the ones that would come, and says that nothing has changed yet. Allow and Deny stand under it. The agent and the project in the picture are made up.](docs/images/answer.png)
-
-The design follows published work on attention and interruption where there is some. The [references](docs/references.md) name it, and list [what rests on no evidence](docs/references.md#what-rests-on-no-evidence).
 
 ## What it runs on
 

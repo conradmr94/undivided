@@ -20,7 +20,7 @@ const WIDTH = 1040, HEIGHT = 680, SCALE = 1.5; // not much wider than a README s
 const WAIT = [3, 6, 9, 12]; // minutes of work at which the quiet view is seen again
 const HERE = "Get slack water right, then stop";
 const NEXT = "Look at three charts by eye";
-const QUALITY = 98; // of the whole pictures: less, and there are bands in the dark
+const QUALITY = 97; // of the whole pictures: much less, and there are bands in the dark; more, and the film is over what test/docs.test.js allows
 const SAME = 8; // a pixel that differs by less from the shot's first picture is the light on its way, and waits for the next shot
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
