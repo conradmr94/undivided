@@ -44,6 +44,7 @@ This runs every test, then packs Undivided, installs it into an empty folder and
 | `web/kit/` | The parts of the page that do not depend on its look, among them the rules for answering a request |
 | `web/mindfulness/` | The page itself: a module and a stylesheet for each part |
 | `docs/` | The guide, the practice, the references |
+| `launch/` | The launch page, which `tools/build-launch.js` builds with the demo beside it |
 | `site/`, `tools/` | The demo for a browser alone, which `tools/build-site.js` builds, and the scripts behind `npm run` |
 
 Each file begins with a comment that says what it does and what it promises. Keep it true.
